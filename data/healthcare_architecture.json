@@ -1,0 +1,188 @@
+{
+    "system_id": "healthcare",
+    "system_name": "Hospital Management System",
+    "nodes": [
+        {
+            "id": "health-node-001",
+            "name": "AppServer-Main",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "health-node-002",
+            "name": "AppServer-Backup",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "health-node-003",
+            "name": "DBServer-Clinical",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "health-data-001",
+            "name": "PatientRecordsDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "health-data-002",
+            "name": "BillingDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "health-app-001",
+            "name": "Electronic Health Records",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "health-app-002",
+            "name": "Patient Portal",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "health-app-003",
+            "name": "Billing System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "health-app-004",
+            "name": "Appointment Scheduler",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support"
+        },
+        {
+            "id": "health-app-005",
+            "name": "Lab Management System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support"
+        },
+        {
+            "id": "health-biz-001",
+            "name": "Patient Care Process",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "health-biz-002",
+            "name": "Billing Process",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "health-role-001",
+            "name": "Doctor",
+            "type": "BusinessRole",
+            "layer": "Business"
+        },
+        {
+            "id": "health-role-002",
+            "name": "Patient",
+            "type": "BusinessRole",
+            "layer": "Business"
+        },
+        {
+            "id": "health-role-003",
+            "name": "Billing Clerk",
+            "type": "BusinessRole",
+            "layer": "Business"
+        }
+    ],
+    "relationships": [
+        {
+            "source": "health-app-001",
+            "target": "health-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-app-002",
+            "target": "health-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-app-003",
+            "target": "health-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-app-004",
+            "target": "health-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-app-005",
+            "target": "health-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-data-001",
+            "target": "health-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-data-002",
+            "target": "health-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "health-app-001",
+            "target": "health-data-001",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "health-app-003",
+            "target": "health-data-002",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "health-app-002",
+            "target": "health-app-001",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "health-app-004",
+            "target": "health-app-001",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "health-biz-001",
+            "target": "health-app-001",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "health-biz-002",
+            "target": "health-app-003",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "health-role-001",
+            "target": "health-app-001",
+            "type": "UsedBy"
+        },
+        {
+            "source": "health-role-002",
+            "target": "health-app-002",
+            "type": "UsedBy"
+        },
+        {
+            "source": "health-role-003",
+            "target": "health-app-003",
+            "type": "UsedBy"
+        }
+    ]
+}

@@ -1,0 +1,177 @@
+{
+    "system_id": "banking",
+    "system_name": "Core Banking System",
+    "nodes": [
+        {
+            "id": "bank-node-001",
+            "name": "CoreBankingServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "bank-node-002",
+            "name": "ATMServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "bank-node-003",
+            "name": "DBServer-Primary",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "bank-data-001",
+            "name": "AccountDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "bank-data-002",
+            "name": "TransactionDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "bank-app-001",
+            "name": "Core Banking System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "bank-app-002",
+            "name": "ATM Management System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "bank-app-003",
+            "name": "Mobile Banking App",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "bank-app-004",
+            "name": "Fraud Detection System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support"
+        },
+        {
+            "id": "bank-app-005",
+            "name": "Account Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "bank-biz-001",
+            "name": "Account Management",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "bank-biz-002",
+            "name": "Money Transfer",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "bank-role-001",
+            "name": "Bank Customer",
+            "type": "BusinessRole",
+            "layer": "Business"
+        },
+        {
+            "id": "bank-role-002",
+            "name": "Branch Manager",
+            "type": "BusinessRole",
+            "layer": "Business"
+        }
+    ],
+    "relationships": [
+        {
+            "source": "bank-app-001",
+            "target": "bank-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-app-005",
+            "target": "bank-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-app-002",
+            "target": "bank-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-app-003",
+            "target": "bank-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-app-004",
+            "target": "bank-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-data-001",
+            "target": "bank-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-data-002",
+            "target": "bank-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "bank-app-001",
+            "target": "bank-data-001",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "bank-app-001",
+            "target": "bank-data-002",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "bank-app-003",
+            "target": "bank-app-001",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "bank-app-002",
+            "target": "bank-app-005",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "bank-biz-001",
+            "target": "bank-app-001",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "bank-biz-002",
+            "target": "bank-app-001",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "bank-role-001",
+            "target": "bank-app-003",
+            "type": "UsedBy"
+        },
+        {
+            "source": "bank-role-002",
+            "target": "bank-app-001",
+            "type": "UsedBy"
+        }
+    ]
+}

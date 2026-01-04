@@ -1,0 +1,201 @@
+{
+    "system_id": "ecommerce",
+    "system_name": "E-Commerce Platform",
+    "nodes": [
+        {
+            "id": "ecom-node-001",
+            "name": "WebServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "ecom-node-002",
+            "name": "WebServer-02",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "ecom-node-003",
+            "name": "CacheServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "ecom-node-004",
+            "name": "DBServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure"
+        },
+        {
+            "id": "ecom-data-001",
+            "name": "ProductDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "ecom-data-002",
+            "name": "OrderDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data"
+        },
+        {
+            "id": "ecom-app-001",
+            "name": "Product Catalog Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "ecom-app-002",
+            "name": "Shopping Cart Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "ecom-app-003",
+            "name": "Payment Gateway",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "ecom-app-004",
+            "name": "Order Management System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core"
+        },
+        {
+            "id": "ecom-app-005",
+            "name": "Inventory Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support"
+        },
+        {
+            "id": "ecom-app-006",
+            "name": "Notification Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support"
+        },
+        {
+            "id": "ecom-biz-001",
+            "name": "Online Shopping Process",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "ecom-biz-002",
+            "name": "Order Fulfillment Process",
+            "type": "BusinessProcess",
+            "layer": "Business"
+        },
+        {
+            "id": "ecom-role-001",
+            "name": "Customer",
+            "type": "BusinessRole",
+            "layer": "Business"
+        },
+        {
+            "id": "ecom-role-002",
+            "name": "Warehouse Manager",
+            "type": "BusinessRole",
+            "layer": "Business"
+        }
+    ],
+    "relationships": [
+        {
+            "source": "ecom-app-001",
+            "target": "ecom-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-002",
+            "target": "ecom-node-001",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-003",
+            "target": "ecom-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-004",
+            "target": "ecom-node-002",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-005",
+            "target": "ecom-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-006",
+            "target": "ecom-node-003",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-data-001",
+            "target": "ecom-node-004",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-data-002",
+            "target": "ecom-node-004",
+            "type": "AssignedTo"
+        },
+        {
+            "source": "ecom-app-001",
+            "target": "ecom-data-001",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "ecom-app-004",
+            "target": "ecom-data-002",
+            "type": "AccessRelationship"
+        },
+        {
+            "source": "ecom-app-002",
+            "target": "ecom-app-001",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "ecom-app-004",
+            "target": "ecom-app-005",
+            "type": "ServingRelationship"
+        },
+        {
+            "source": "ecom-biz-001",
+            "target": "ecom-app-001",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "ecom-biz-001",
+            "target": "ecom-app-002",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "ecom-biz-002",
+            "target": "ecom-app-004",
+            "type": "RealizationRelationship"
+        },
+        {
+            "source": "ecom-role-001",
+            "target": "ecom-app-001",
+            "type": "UsedBy"
+        },
+        {
+            "source": "ecom-role-002",
+            "target": "ecom-app-004",
+            "type": "UsedBy"
+        }
+    ]
+}
