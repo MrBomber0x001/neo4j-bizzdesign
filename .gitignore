@@ -6,3 +6,4 @@ venv/
 *.log
 data/*.json
 notebooks/.ipynb_checkpoints/
+.github/

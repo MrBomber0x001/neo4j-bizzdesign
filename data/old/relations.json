@@ -1,0 +1,366 @@
+{
+  "_items": [
+    {
+      "relationId": "03cba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "08cba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "toId": "06cba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "2. الخطوة الثانية"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "04cba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "07cba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_StartEvent",
+      "fromName": {
+        "en": "Start event"
+      },
+      "toId": "08cba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "07e56eea-89dc-ef11-af36-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "10e56eea-89dc-ef11-af36-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "إجراء إعداد خطة الشراء"
+      },
+      "toId": "04e56eea-89dc-ef11-af36-ac198e43b268",
+      "toType": "BPMN:BPMN_DataOutput",
+      "toName": {
+        "en": "المخرج الأول"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z"
+    },
+    {
+      "relationId": "0ce56eea-89dc-ef11-af36-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "19e56eea-89dc-ef11-af36-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "تعميم الاستراتيجية المعتمدة"
+      },
+      "toId": "10e56eea-89dc-ef11-af36-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "إجراء إعداد خطة الشراء"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z"
+    },
+    {
+      "relationId": "0fcba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "0dcba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_DataInput",
+      "fromName": {
+        "en": "خطاب الترسية ونموذج التعهد موقع ومختوم"
+      },
+      "toId": "1ecba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "10cba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "1ecba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "toId": "0ccba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_DataOutput",
+      "toName": {
+        "en": "جدول كميات محدث للمنافسة"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "13e56eea-89dc-ef11-af36-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "10e56eea-89dc-ef11-af36-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "إجراء إعداد خطة الشراء"
+      },
+      "toId": "11e56eea-89dc-ef11-af36-ac198e43b268",
+      "toType": "BPMN:BPMN_EndEvent",
+      "toName": {
+        "en": "End event"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z"
+    },
+    {
+      "relationId": "14b14ac3-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "12b14ac3-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_DataInput",
+      "fromName": {
+        "en": "شعار وبيانات تضمين متطلبات المشاركة الاقتصادية  بمنافسة عالية القيمة"
+      },
+      "toId": "26b14ac3-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "14cba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "18cba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "4. الخطوة الرابعة"
+      },
+      "toId": "1ecba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "17077344-6c5a-f011-af45-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "0c077344-6c5a-f011-af45-ac198e43b268",
+      "fromType": "BPMN:BPMN_DataInput",
+      "fromName": {
+        "en": "شعار وبيانات تضمين متطلبات المشاركة الاقتصادية  بمنافسة عالية القيمة"
+      },
+      "toId": "32e3ead2-6b5a-f011-af45-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "updatedAt": "2025-07-06T13:26:31Z"
+    },
+    {
+      "relationId": "18b14ac3-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "24b14ac3-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "2. الخطوة الثانية"
+      },
+      "toId": "1cb14ac3-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "3.الخطوة الثالثة"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "18f9bd1a-6c5a-f011-af45-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "1c05adfb-6b5a-f011-af45-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "4. الخطوة الرابعة"
+      },
+      "toId": "24262d14-6c5a-f011-af45-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "updatedAt": "2025-07-06T13:26:31Z"
+    },
+    {
+      "relationId": "191449ba-67e6-ef11-af38-d774b3a703c7",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "10e56eea-89dc-ef11-af36-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "إجراء إعداد خطة الشراء"
+      },
+      "toId": "05e56eea-89dc-ef11-af36-ac198e43b268",
+      "toType": "BPMN:BPMN_DataOutput",
+      "toName": {
+        "en": "المخرج الأول (2)"
+      },
+      "updatedAt": "2025-02-11T07:37:06Z"
+    },
+    {
+      "relationId": "1aea918b-d7b3-f011-af4d-ac198e43b268",
+      "relationType": "ArchiMate:AssignmentRelation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "e865bf83-d7b3-f011-af4d-ac198e43b268",
+      "fromType": "ArchiMate:BusinessActor",
+      "fromName": {
+        "en": "Business actor"
+      },
+      "toId": "15ea918b-d7b3-f011-af4d-ac198e43b268",
+      "toType": "ArchiMate:BusinessRole",
+      "toName": {
+        "en": "Business role"
+      },
+      "updatedAt": "2026-01-02T15:37:32Z"
+    },
+    {
+      "relationId": "1bcba6c9-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "1ecba6c9-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "toId": "1dcba6c9-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_EndEvent",
+      "toName": {
+        "en": "End event"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "1be56eea-89dc-ef11-af36-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "18e56eea-89dc-ef11-af36-ac198e43b268",
+      "fromType": "BPMN:BPMN_StartEvent",
+      "fromName": {
+        "en": "Start event"
+      },
+      "toId": "19e56eea-89dc-ef11-af36-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "تعميم الاستراتيجية المعتمدة"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z"
+    },
+    {
+      "relationId": "20f9bd1a-6c5a-f011-af45-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "24262d14-6c5a-f011-af45-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "toId": "9e2c840c-6c5a-f011-af45-ac198e43b268",
+      "toType": "BPMN:BPMN_EndEvent",
+      "toName": {
+        "en": "End event"
+      },
+      "updatedAt": "2025-07-06T13:26:31Z"
+    },
+    {
+      "relationId": "21b14ac3-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "26b14ac3-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_Task",
+      "fromName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "toId": "24b14ac3-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "2. الخطوة الثانية"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "22b14ac3-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_SequenceFlow",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "25b14ac3-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_StartEvent",
+      "fromName": {
+        "en": "Start event"
+      },
+      "toId": "26b14ac3-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    },
+    {
+      "relationId": "2db14ac3-5b8b-f011-af47-ac198e43b268",
+      "relationType": "BPMN:BPMN_DataAssociation",
+      "relationName": {
+        "en": ""
+      },
+      "fromId": "2bb14ac3-5b8b-f011-af47-ac198e43b268",
+      "fromType": "BPMN:BPMN_DataInput",
+      "fromName": {
+        "en": "خطاب الترسية ونموذج التعهد موقع ومختوم"
+      },
+      "toId": "3cb14ac3-5b8b-f011-af47-ac198e43b268",
+      "toType": "BPMN:BPMN_Task",
+      "toName": {
+        "en": "5. الخطوة الخامس"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z"
+    }
+  ],
+  "_offset": 0,
+  "_limit": 20
+}

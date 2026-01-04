@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArchiMate Impact Analysis</title>
+
+    <!-- vis.js for graph visualization -->
+    <script
+      type="text/javascript"
+      src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"
+    ></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #2563eb;
+        --secondary: #7c3aed;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --bg-main: #0f172a;
+        --bg-card: #1e293b;
+        --bg-hover: #334155;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border: #334155;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: var(--bg-main);
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 40px rgba(37, 99, 235, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header h1 {
+        font-size: 2em;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .header p {
+        opacity: 0.9;
+        font-size: 1.1em;
+      }
+
+      .system-switcher {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .system-switcher label {
+        font-size: 1em;
+        font-weight: 500;
+      }
+
+      .system-switcher select {
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        min-width: 250px;
+        transition: all 0.3s;
+      }
+
+      .system-switcher select:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .system-switcher select option {
+        background: var(--bg-card);
+        color: var(--text-primary);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: var(--bg-card);
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary);
+        box-shadow: 0 5px 20px rgba(37, 99, 235, 0.2);
+      }
+
+      .stat-card h3 {
+        font-size: 2.5em;
+        color: var(--primary);
+        margin-bottom: 5px;
+      }
+
+      .stat-card p {
+        color: var(--text-secondary);
+        font-size: 0.9em;
+      }
+
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 1024px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        .system-switcher {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .chat-panel,
+      .graph-panel {
+        background: var(--bg-card);
+        border-radius: 15px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 700px;
+      }
+
+      .panel-header {
+        background: var(--bg-hover);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .panel-header h2 {
+        font-size: 1.3em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .graph-controls {
+        display: flex;
+        gap: 10px;
+      }
+
+      .graph-controls button {
+        padding: 8px 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.85em;
+        transition: all 0.3s;
+      }
+
+      .graph-controls button:hover {
+        background: var(--secondary);
+      }
+
+      .examples {
+        padding: 15px 20px;
+        background: var(--bg-hover);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .example-btn {
+        padding: 8px 15px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85em;
+        transition: all 0.3s;
+      }
+
+      .example-btn:hover {
+        background: var(--secondary);
+        transform: scale(1.05);
+      }
+
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+      }
+
+      .message {
+        margin-bottom: 20px;
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .message.user {
+        text-align: right;
+      }
+
+      .message-content {
+        display: inline-block;
+        padding: 15px 20px;
+        border-radius: 15px;
+        max-width: 80%;
+        word-wrap: break-word;
+      }
+
+      .message.user .message-content {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .message.bot .message-content {
+        background: var(--bg-hover);
+        border: 1px solid var(--border);
+      }
+
+      .impact-report {
+        background: var(--bg-main);
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 10px;
+      }
+
+      .impact-section {
+        margin-bottom: 20px;
+      }
+
+      .impact-section h3 {
+        color: var(--primary);
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .impact-item {
+        padding: 10px;
+        background: var(--bg-card);
+        border-left: 3px solid var(--primary);
+        margin-bottom: 8px;
+        border-radius: 5px;
+      }
+
+      .severity-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 15px;
+        font-size: 0.85em;
+        font-weight: bold;
+      }
+
+      .severity-critical {
+        background: var(--danger);
+        color: white;
+      }
+      .severity-high {
+        background: var(--warning);
+        color: white;
+      }
+      .severity-medium {
+        background: #3b82f6;
+        color: white;
+      }
+      .severity-low {
+        background: var(--success);
+        color: white;
+      }
+
+      .input-area {
+        padding: 20px;
+        background: var(--bg-hover);
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 10px;
+      }
+
+      #questionInput {
+        flex: 1;
+        padding: 15px;
+        background: var(--bg-main);
+        border: 2px solid var(--border);
+        border-radius: 25px;
+        color: var(--text-primary);
+        font-size: 1em;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+
+      #questionInput:focus {
+        border-color: var(--primary);
+      }
+
+      #sendBtn {
+        padding: 15px 30px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: bold;
+        transition: all 0.3s;
+      }
+
+      #sendBtn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+      }
+
+      #sendBtn:disabled {
+        background: var(--border);
+        cursor: not-allowed;
+        transform: scale(1);
+      }
+
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      #graphViz {
+        flex: 1;
+        position: relative;
+        background: var(--bg-main);
+        width: 100%;
+        height: 100%;
+      }
+
+      .error {
+        color: var(--danger);
+        background: rgba(239, 68, 68, 0.1);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid var(--danger);
+      }
+
+      .explanation {
+        background: var(--bg-card);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 3px solid var(--primary);
+      }
+
+      .legend {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(30, 41, 59, 0.95);
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font-size: 0.85em;
+        z-index: 100;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <h1>
+            <span>🏢</span>
+            ArchiMate Impact Analysis
+          </h1>
+          <p>Enterprise Architecture • Impact Analysis • Dependency Mapping</p>
+        </div>
+        <div class="system-switcher">
+          <label for="systemSelect">System:</label>
+          <select id="systemSelect" onchange="switchSystem()">
+            <option value="">Loading systems...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="stats">
+        <div class="stat-card">
+          <h3 id="totalNodes">-</h3>
+          <p>Total Elements</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalRels">-</h3>
+          <p>Relationships</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="appCount">-</h3>
+          <p>Application Layer</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="bizCount">-</h3>
+          <p>Business Layer</p>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <!-- Chat Panel -->
+        <div class="chat-panel">
+          <div class="panel-header">
+            <h2>💬 Impact Analysis Chat</h2>
+          </div>
+
+          <div class="examples">
+            <!-- Dynamic examples loaded by JavaScript -->
+          </div>
+
+          <div class="messages" id="messages">
+            <div class="message bot">
+              <div class="message-content">
+                👋 Hello! I'm your ArchiMate impact analysis assistant. Select a
+                system above and ask me about infrastructure failures,
+                application dependencies, or business process support.
+              </div>
+            </div>
+          </div>
+
+          <div class="input-area">
+            <input
+              type="text"
+              id="questionInput"
+              placeholder="Ask about impact analysis..."
+              onkeypress="handleKeyPress(event)"
+            />
+            <button id="sendBtn" onclick="sendQuestion()">Send</button>
+          </div>
+        </div>
+
+        <!-- Graph Panel -->
+        <div class="graph-panel">
+          <div class="panel-header">
+            <h2>🔗 Architecture Graph</h2>
+            <div class="graph-controls">
+              <button onclick="resetGraph()">Reset View</button>
+              <button onclick="fitGraph()">Fit All</button>
+              <button onclick="togglePhysics()">Toggle Physics</button>
+            </div>
+          </div>
+          <div
+            id="graphViz"
+            style="width: 100%; height: 100%; background: #0f172a"
+          >
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-color" style="background: #10b981"></div>
+                <span>Technology</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background: #3b82f6"></div>
+                <span>Application</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background: #8b5cf6"></div>
+                <span>Business</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background: #ef4444"></div>
+                <span>Affected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let network = null;
+      let graphData = { nodes: [], links: [] };
+      let physicsEnabled = false;
+      let currentSystem = null;
+      let systems = [];
+
+      // Layer colors
+      const layerColors = {
+        Technology: "#10b981",
+        Application: "#3b82f6",
+        Business: "#8b5cf6",
+      };
+
+      // System-specific example questions
+      const systemExamples = {
+        loan: [
+          "If AppServer-01 goes down, what will be affected?",
+          "What happens if Credit Scoring System is unavailable?",
+          "Which applications support Loan Application Processing?",
+          "What systems does a Loan Officer depend on?",
+        ],
+        ecommerce: [
+          "If WebServer-01 goes down, what will be affected?",
+          "What happens if Payment Gateway is unavailable?",
+          "Which applications support Online Shopping Process?",
+          "What systems does a Customer depend on?",
+        ],
+        banking: [
+          "If CoreBankingServer-01 goes down, what will be affected?",
+          "What happens if ATM Management System is unavailable?",
+          "Which applications support Money Transfer?",
+          "What systems does a Bank Customer depend on?",
+        ],
+        healthcare: [
+          "If AppServer-Main goes down, what will be affected?",
+          "What happens if Electronic Health Records is unavailable?",
+          "Which applications support Patient Care Process?",
+          "What systems does a Doctor depend on?",
+        ],
+      };
+
+      async function loadSystems() {
+        try {
+          const response = await fetch("/api/systems");
+          const data = await response.json();
+          systems = data.systems || [];
+
+          const select = document.getElementById("systemSelect");
+          select.innerHTML = systems
+            .map((sys) => `<option value="${sys.id}">${sys.name}</option>`)
+            .join("");
+
+          // Set first system as default
+          if (systems.length > 0) {
+            currentSystem = systems[0].id;
+            select.value = currentSystem;
+            updateExampleButtons();
+            loadSystemData();
+          }
+        } catch (error) {
+          console.error("Failed to load systems:", error);
+        }
+      }
+
+      function switchSystem() {
+        const select = document.getElementById("systemSelect");
+        currentSystem = select.value;
+        console.log("🔄 Switching to system:", currentSystem);
+
+        // Clear messages
+        const messagesDiv = document.getElementById("messages");
+        messagesDiv.innerHTML = `
+                <div class="message bot">
+                    <div class="message-content">
+                        👋 Switched to ${
+                          select.options[select.selectedIndex].text
+                        }. Ask me about impact analysis for this system!
+                    </div>
+                </div>
+            `;
+
+        // Update example questions
+        updateExampleButtons();
+
+        // Reload data
+        loadSystemData();
+      }
+
+      function updateExampleButtons() {
+        const examples = systemExamples[currentSystem] || [];
+        const examplesDiv = document.querySelector(".examples");
+
+        examplesDiv.innerHTML = examples
+          .map(
+            (question) =>
+              `<button class="example-btn" onclick="askQuestion('${escapeHtml(
+                question
+              )}')">${getShortName(question)}</button>`
+          )
+          .join("");
+      }
+
+      function getShortName(question) {
+        if (question.includes("goes down")) return "Server Failure";
+        if (question.includes("unavailable")) return "App Impact";
+        if (question.includes("support")) return "Process Support";
+        if (question.includes("depend on")) return "User Dependencies";
+        return "Example";
+      }
+
+      function loadSystemData() {
+        loadStats();
+        loadGraph();
+      }
+
+      async function loadStats() {
+        try {
+          const url = currentSystem
+            ? `/api/stats?system_id=${currentSystem}`
+            : "/api/stats";
+          const response = await fetch(url);
+          const data = await response.json();
+
+          document.getElementById("totalNodes").textContent =
+            data.total_nodes || 0;
+          document.getElementById("totalRels").textContent =
+            data.total_relationships || 0;
+
+          const appLayer = data.by_layer.find((l) => l.layer === "Application");
+          const bizLayer = data.by_layer.find((l) => l.layer === "Business");
+
+          document.getElementById("appCount").textContent = appLayer
+            ? appLayer.count
+            : 0;
+          document.getElementById("bizCount").textContent = bizLayer
+            ? bizLayer.count
+            : 0;
+        } catch (error) {
+          console.error("Failed to load stats:", error);
+        }
+      }
+
+      async function loadGraph() {
+        console.log("🔄 Loading graph data for system:", currentSystem);
+        try {
+          const url = currentSystem
+            ? `/api/graph?system_id=${currentSystem}`
+            : "/api/graph";
+          const response = await fetch(url);
+          graphData = await response.json();
+
+          console.log("📊 Graph data received");
+          console.log(`   Nodes: ${graphData.nodes?.length || 0}`);
+          console.log(`   Links: ${graphData.links?.length || 0}`);
+
+          if (graphData.error) {
+            console.error("❌ Graph error:", graphData.error);
+            return;
+          }
+
+          if (!graphData.nodes || graphData.nodes.length === 0) {
+            console.warn("⚠️  No nodes found");
+            return;
+          }
+
+          initializeGraph();
+        } catch (error) {
+          console.error("❌ Failed to load graph:", error);
+        }
+      }
+
+      function initializeGraph() {
+        console.log("🎨 Initializing graph...");
+        const container = document.getElementById("graphViz");
+
+        if (!container) {
+          console.error("❌ Container not found");
+          return;
+        }
+
+        // Clear any existing content
+        container.innerHTML = `
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #10b981;"></div>
+                        <span>Technology</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3b82f6;"></div>
+                        <span>Application</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #8b5cf6;"></div>
+                        <span>Business</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ef4444;"></div>
+                        <span>Affected</span>
+                    </div>
+                </div>
+            `;
+
+        // Prepare nodes
+        const nodes = new vis.DataSet(
+          graphData.nodes.map((node) => ({
+            id: node.id,
+            label: node.name,
+            title: `<b>${node.name}</b><br>Type: ${node.type}<br>Layer: ${node.layer}`,
+            color: {
+              background: layerColors[node.layer] || "#64748b",
+              border: "#ffffff",
+              highlight: {
+                background: "#fbbf24",
+                border: "#ffffff",
+              },
+            },
+            font: {
+              color: "#ffffff",
+              size: 12,
+              face: "Inter",
+            },
+            layer: node.layer,
+            originalColor: layerColors[node.layer] || "#64748b",
+            shape:
+              node.layer === "Technology"
+                ? "box"
+                : node.layer === "Application"
+                ? "ellipse"
+                : "diamond",
+            size: 20,
+          }))
+        );
+
+        // Prepare edges
+        const edges = new vis.DataSet(
+          graphData.links.map((link, i) => ({
+            id: i,
+            from: link.source,
+            to: link.target,
+            label: link.type.replace("Relationship", "").replace("BPMN_", ""),
+            arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+            color: {
+              color: "#475569",
+              highlight: "#fbbf24",
+              hover: "#94a3b8",
+            },
+            font: {
+              color: "#94a3b8",
+              size: 9,
+              strokeWidth: 0,
+            },
+            smooth: {
+              type: "curvedCW",
+              roundness: 0.2,
+            },
+          }))
+        );
+
+        const data = { nodes, edges };
+
+        const options = {
+          nodes: {
+            borderWidth: 2,
+            borderWidthSelected: 3,
+            chosen: true,
+          },
+          edges: {
+            width: 2,
+            selectionWidth: 3,
+          },
+          physics: {
+            enabled: false,
+            barnesHut: {
+              gravitationalConstant: -8000,
+              centralGravity: 0.3,
+              springLength: 200,
+              springConstant: 0.04,
+              damping: 0.09,
+            },
+          },
+          interaction: {
+            hover: true,
+            tooltipDelay: 200,
+            navigationButtons: true,
+            keyboard: {
+              enabled: true,
+            },
+            zoomView: true,
+            dragView: true,
+          },
+          layout: {
+            randomSeed: 42,
+            improvedLayout: true,
+          },
+        };
+
+        try {
+          network = new vis.Network(container, data, options);
+          console.log("✅ Network created");
+
+          // Fit to view after render
+          network.once("stabilizationIterationsDone", function () {
+            console.log("✅ Stabilization done");
+            network.fit({
+              animation: {
+                duration: 1000,
+                easingFunction: "easeInOutQuad",
+              },
+            });
+          });
+
+          // Click handler
+          network.on("click", function (params) {
+            if (params.nodes.length > 0) {
+              const nodeId = params.nodes[0];
+              const node = nodes.get(nodeId);
+              console.log("Clicked:", node.label);
+            }
+          });
+
+          // Force initial fit
+          setTimeout(() => {
+            network.fit();
+          }, 500);
+        } catch (error) {
+          console.error("❌ Network creation failed:", error);
+          container.innerHTML = `<div style="color: #ef4444; padding: 20px; text-align: center;">
+                    <h3>Failed to render graph</h3>
+                    <p>${error.message}</p>
+                </div>`;
+        }
+      }
+
+      function highlightAffectedNodes(result) {
+        console.log("🎯 Highlighting affected nodes");
+
+        if (!network) {
+          console.warn("Network not ready");
+          return;
+        }
+
+        const affectedNodeIds = [];
+        const nodes = network.body.data.nodes;
+
+        // Collect affected node names
+        const affectedNames = [];
+
+        if (result.directly_affected_applications) {
+          result.directly_affected_applications.forEach((app) => {
+            affectedNames.push(app.name);
+          });
+        }
+
+        if (result.indirectly_affected_applications) {
+          result.indirectly_affected_applications.forEach((app) => {
+            affectedNames.push(app.name);
+          });
+        }
+
+        if (result.affected_business_processes) {
+          result.affected_business_processes.forEach((proc) => {
+            affectedNames.push(proc.name);
+          });
+        }
+
+        if (result.infrastructure) {
+          affectedNames.push(result.infrastructure.name);
+        }
+
+        if (result.application) {
+          affectedNames.push(result.application.name);
+        }
+
+        console.log("Looking for nodes:", affectedNames);
+
+        // Find node IDs
+        graphData.nodes.forEach((node) => {
+          if (
+            affectedNames.some(
+              (name) =>
+                node.name.toLowerCase().includes(name.toLowerCase()) ||
+                name.toLowerCase().includes(node.name.toLowerCase())
+            )
+          ) {
+            affectedNodeIds.push(node.id);
+            console.log(`Found: ${node.name} (${node.id})`);
+          }
+        });
+
+        console.log(`Highlighting ${affectedNodeIds.length} nodes`);
+
+        if (affectedNodeIds.length > 0) {
+          // Highlight nodes
+          affectedNodeIds.forEach((nodeId) => {
+            nodes.update({
+              id: nodeId,
+              color: {
+                background: "#ef4444",
+                border: "#ffffff",
+                highlight: {
+                  background: "#dc2626",
+                  border: "#ffffff",
+                },
+              },
+              borderWidth: 4,
+            });
+          });
+
+          // Focus on first affected node
+          network.focus(affectedNodeIds[0], {
+            scale: 1.2,
+            animation: {
+              duration: 1000,
+              easingFunction: "easeInOutQuad",
+            },
+          });
+
+          // Select all affected nodes
+          network.selectNodes(affectedNodeIds);
+
+          // Reset after 8 seconds
+          setTimeout(() => {
+            affectedNodeIds.forEach((nodeId) => {
+              const originalNode = graphData.nodes.find((n) => n.id === nodeId);
+              if (originalNode) {
+                nodes.update({
+                  id: nodeId,
+                  color: {
+                    background: layerColors[originalNode.layer] || "#64748b",
+                    border: "#ffffff",
+                  },
+                  borderWidth: 2,
+                });
+              }
+            });
+            network.unselectAll();
+          }, 8000);
+        }
+      }
+
+      function resetGraph() {
+        if (network) {
+          network.fit({
+            animation: {
+              duration: 1000,
+              easingFunction: "easeInOutQuad",
+            },
+          });
+        }
+      }
+
+      function fitGraph() {
+        if (network) {
+          network.fit({ animation: true });
+        }
+      }
+
+      function togglePhysics() {
+        if (network) {
+          physicsEnabled = !physicsEnabled;
+          network.setOptions({ physics: { enabled: physicsEnabled } });
+          console.log("Physics:", physicsEnabled ? "ON" : "OFF");
+        }
+      }
+
+      function handleKeyPress(event) {
+        if (event.key === "Enter") {
+          sendQuestion();
+        }
+      }
+
+      function askQuestion(question) {
+        document.getElementById("questionInput").value = question;
+        sendQuestion();
+      }
+
+      async function sendQuestion() {
+        const input = document.getElementById("questionInput");
+        const question = input.value.trim();
+
+        if (!question) return;
+
+        const messagesDiv = document.getElementById("messages");
+        const sendBtn = document.getElementById("sendBtn");
+
+        messagesDiv.innerHTML += `
+                <div class="message user">
+                    <div class="message-content">${escapeHtml(question)}</div>
+                </div>
+            `;
+
+        input.value = "";
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<span class="loading"></span>';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        try {
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question }),
+          });
+
+          const data = await response.json();
+
+          if (data.success && data.result) {
+            const result = data.result;
+
+            // Highlight in graph
+            highlightAffectedNodes(result);
+
+            let html = '<div class="message bot"><div class="message-content">';
+
+            if (data.function_called) {
+              html += `<div style="color: var(--text-secondary); font-size: 0.85em; margin-bottom: 10px;">
+                            🔧 Function: ${data.function_called}
+                        </div>`;
+            }
+
+            if (result.explanation) {
+              html += `<div class="explanation">
+                            <strong>💬 Explanation:</strong><br>
+                            ${escapeHtml(result.explanation)}
+                        </div>`;
+            }
+
+            if (result.impact_summary) {
+              const summary = result.impact_summary;
+              html += '<div class="impact-report">';
+
+              if (summary.severity) {
+                html += `<span class="severity-badge severity-${summary.severity.toLowerCase()}">${
+                  summary.severity
+                }</span><br><br>`;
+              }
+
+              for (const [key, value] of Object.entries(summary)) {
+                if (key !== "severity") {
+                  html += `<div style="margin: 5px 0;">${key.replace(
+                    /_/g,
+                    " "
+                  )}: <strong>${value}</strong></div>`;
+                }
+              }
+              html += "</div>";
+            }
+
+            if (result.directly_affected_applications?.length) {
+              html += '<div class="impact-section">';
+              html += "<h3>🔴 Directly Affected Applications:</h3>";
+              result.directly_affected_applications.forEach((app) => {
+                html += `<div class="impact-item">${escapeHtml(
+                  app.name
+                )}</div>`;
+              });
+              html += "</div>";
+            }
+
+            if (result.indirectly_affected_applications?.length) {
+              html += '<div class="impact-section">';
+              html += "<h3>🟠 Indirectly Affected:</h3>";
+              result.indirectly_affected_applications.forEach((app) => {
+                html += `<div class="impact-item">${escapeHtml(
+                  app.name
+                )}<br><small>${escapeHtml(app.reason || "")}</small></div>`;
+              });
+              html += "</div>";
+            }
+
+            if (result.affected_business_processes?.length) {
+              html += '<div class="impact-section">';
+              html += "<h3>📋 Affected Business Processes:</h3>";
+              result.affected_business_processes.forEach((proc) => {
+                html += `<div class="impact-item">${escapeHtml(
+                  proc.name
+                )}</div>`;
+              });
+              html += "</div>";
+            }
+
+            if (result.affected_users?.length) {
+              html += '<div class="impact-section">';
+              html += "<h3>👥 Affected Users:</h3>";
+              result.affected_users.forEach((user) => {
+                html += `<div class="impact-item">${escapeHtml(
+                  user.name
+                )}</div>`;
+              });
+              html += "</div>";
+            }
+
+            html += "</div></div>";
+            messagesDiv.innerHTML += html;
+          } else if (data.answer) {
+            messagesDiv.innerHTML += `
+                        <div class="message bot">
+                            <div class="message-content">${escapeHtml(
+                              data.answer
+                            )}</div>
+                        </div>
+                    `;
+          } else {
+            messagesDiv.innerHTML += `
+                        <div class="message bot">
+                            <div class="message-content">
+                                <div class="error">❌ ${escapeHtml(
+                                  data.error || "Unknown error"
+                                )}</div>
+                            </div>
+                        </div>
+                    `;
+          }
+        } catch (error) {
+          messagesDiv.innerHTML += `
+                    <div class="message bot">
+                        <div class="message-content">
+                            <div class="error">❌ Error: ${escapeHtml(
+                              error.message
+                            )}</div>
+                        </div>
+                    </div>
+                `;
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send";
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Initialize on page load
+      window.addEventListener("load", function () {
+        console.log("Page loaded, initializing...");
+        loadSystems();
+      });
+    </script>
+  </body>
+</html>

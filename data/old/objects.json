@@ -1,0 +1,1769 @@
+{
+  "_items": [
+    {
+      "id": "00cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_SubProcess",
+      "objectName": {
+        "en": "Sub-process"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_Activity": {
+          "completionQuantity": [
+            "long",
+            1
+          ],
+          "startQuantity": [
+            "long",
+            1
+          ],
+          "isForCompensation": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_FlowNode": {},
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:BPMN_SubProcess": {
+          "triggeredByEvent": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:LCGPASubProcessProfile": {
+          "Description": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0149c0ae-feed-ef11-af38-d774b3a703c7",
+      "type": "ArchiMate:BusinessContract",
+      "objectName": {
+        "en": "Contract (2)"
+      },
+      "updatedAt": "2025-02-27T12:23:48Z",
+      "updatedAtAggregated": "2025-02-27T12:23:48Z",
+      "profiles": {
+        "ArchiMate:BusinessObject": {
+          "description": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "ArchiMate:LCGPAPolicyProfile": {
+          "Description": [
+            "html",
+            {
+              "en": "<span style=\" font-size: 10pt;\">&#1610;&#1580;&#1576; &#1593;&#1604;&#1609; &#1585;&#1572;&#1587;&#1575;&#1569; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1575;&#1578; &#1581;&#1589;&#1585; &#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;&#1575;&#1578; &#1608;&#1575;&#1604;&#1605;&#1588;&#1575;&#1585;&#1610;&#1593; &#1608;&#1575;&#1604;&#1578;&#1594;&#1610;&#1610;&#1585;&#1575;&#1578; &#1608;&#1601;&#1585;&#1589; &#1575;&#1604;&#1578;&#1581;&#1587;&#1610;&#1606; &#1575;&#1604;&#1605;&#1582;&#1591;&#1591; &#1578;&#1606;&#1601;&#1610;&#1584;&#1607;&#1575; &#1608;&#1585;&#1601;&#1593;&#1607;&#1575; &#1604;&#1604;&#1608;&#1581;&#1583;&#1575;&#1578; &#1575;&#1604;&#1578;&#1606;&#1592;&#1610;&#1605;&#1610;&#1577; &#1575;&#1604;&#1605;&#1593;&#1606;&#1610;&#1577; &#1604;&#1604;&#1605;&#1608;&#1575;&#1601;&#1602;&#1577;</span><span style=\" font-size: 10pt; font-family: Arial;\">. &nbsp;&nbsp;<p style=\"margin-top: 3pt;\" align=\"right\">&nbsp;<p style=\"margin-top: 3pt;\" align=\"right\"></span><span style=\" font-size: 10pt;\">&#1578;&#1585;&#1601;&#1593; &#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;&#1575;&#1578; &#1608;&#1575;&#1604;&#1605;&#1588;&#1575;&#1585;&#1610;&#1593; &#1608;&#1575;&#1604;&#1578;&#1594;&#1610;&#1610;&#1585;&#1575;&#1578; &#1608;&#1601;&#1585;&#1589; &#1575;&#1604;&#1578;&#1581;&#1587;&#1610;&#1606; &#1604;&#1604;&#1608;&#1581;&#1583;&#1575;&#1578; &#1575;&#1604;&#1578;&#1606;&#1592;&#1610;&#1605;&#1610;&#1577; &#1576;&#1581;&#1587;&#1576; &#1575;&#1604;&#1580;&#1583;&#1608;&#1604; &#1575;&#1604;&#1578;&#1575;&#1604;&#1610;</span><span style=\" font-size: 10pt; font-family: Arial;\">: &nbsp;<p style=\"margin-top: 3pt;\" align=\"right\">&nbsp;<p style=\"margin-top: 3pt;\" align=\"right\"><table cellspacing=\"0\"><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-size: 8pt; font-family: Almarai;\">&#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;</span><span style=\" font-size: 8pt; font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-left: 1pt solid;\"><span style=\" font-size: 8pt; font-family: Almarai;\"></span><span style=\" font-size: 8pt; font-family: Almarai;\">&#1575;&#1604;&#1608;&#1581;&#1583;&#1577; &#1575;&#1604;&#1578;&#1606;&#1592;&#1610;&#1605;&#1610;&#1577; &#1575;&#1604;&#1605;&#1593;&#1606;&#1610;&#1577;</span><span style=\" font-size: 8pt; font-family: Almarai;\"></span></td></tr><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;\"><span style=\" font-size: 8pt; font-family: Almarai;\"><span style=\" font-family: Almarai;\">&#1591;&#1604;&#1576;&#1575;&#1578; &#1575;&#1604;&#1578;&#1594;&#1610;&#1610;&#1585; &#1593;&#1604;&#1609; &#1605;&#1572;&#1588;&#1585;&#1575;&#1578; &#1575;&#1604;&#1571;&#1583;&#1575;&#1569; &#1575;&#1604;&#1605;&#1572;&#1587;&#1587;&#1610; &#1608;&#1575;&#1604;&#1571;&#1607;&#1583;&#1575;&#1601;</span><span style=\" font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;border-left: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1605;&#1603;&#1578;&#1576; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1573;&#1587;&#1578;&#1585;&#1575;&#1578;&#1610;&#1580;&#1610;&#1577;</span><span style=\" font-family: Almarai;\"></span></td></tr><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;&#1575;&#1578; &#1575;&#1604;&#1608;&#1592;&#1610;&#1601;&#1610;&#1577;</span><span style=\" font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;border-left: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1593;&#1575;&#1605;&#1577; &#1604;&#1604;&#1605;&#1608;&#1575;&#1585;&#1583; &#1575;&#1604;&#1576;&#1588;&#1585;&#1610;&#1577;</span><span style=\" font-family: Almarai;\"></span></td></tr><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;&#1575;&#1578; &#1575;&#1604;&#1578;&#1602;&#1606;&#1610;&#1577;</span><span style=\" font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;border-left: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1593;&#1575;&#1605;&#1577; &#1604;&#1578;&#1602;&#1606;&#1610;&#1577; &#1575;&#1604;&#1605;&#1593;&#1604;&#1608;&#1605;&#1575;&#1578;</span><span style=\" font-family: Almarai;\"></span></td></tr><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1578;&#1582;&#1591;&#1610;&#1591; &#1601;&#1585;&#1589; &#1575;&#1604;&#1578;&#1581;&#1587;&#1610;&#1606;</span><span style=\" font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;border-left: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1578;&#1605;&#1610;&#1586; &#1575;&#1604;&#1605;&#1572;&#1587;&#1587;&#1610;</span><span style=\" font-family: Almarai;\"></span></td></tr><tr><td width=\"227pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;\"><span style=\" font-family: Almarai;\"><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1575;&#1581;&#1578;&#1610;&#1575;&#1580;&#1575;&#1578; &#1575;&#1604;&#1605;&#1585;&#1578;&#1576;&#1591;&#1577; &#1576;&#1575;&#1604;&#1578;&#1608;&#1593;&#1610;&#1577; &#1608;&#1575;&#1604;&#1606;&#1588;&#1585;&#1575;&#1578; &#1575;&#1604;&#1583;&#1575;&#1582;&#1604;&#1610;&#1577;</span><span style=\" font-family: Almarai;\"></span></td><td width=\"228pt\" style=\"padding-left: 1pt;padding-right: 1pt;border-top: 1pt solid;border-left: 1pt solid;\"><span style=\" font-family: Almarai;\"></span><span style=\" font-family: Almarai;\">&#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1593;&#1575;&#1605;&#1577; &#1604;&#1604;&#1578;&#1608;&#1575;&#1589;&#1604; &#1575;&#1604;&#1605;&#1572;&#1587;&#1587;&#1610;</span><span style=\" font-family: Almarai;\"></span></td></tr></table><span style=\" font-family: Almarai;\"><span style=\" font-family: Arial;\"></span><span style=\" font-size: 10pt; font-family: Arial;\">&nbsp;<p style=\"margin-top: 3pt;\"></span>"
+            }
+          ]
+        },
+        "ArchiMate:LCGPAPolicyProfile2": {
+          "Order": [
+            "long",
+            16
+          ],
+          "Description": [
+            "notype",
+            "null"
+          ]
+        },
+        "ArchiMate:Lifetime": {
+          "end": [
+            "date",
+            {
+              "y": 0,
+              "m": 0,
+              "d": 0
+            }
+          ],
+          "start": [
+            "date",
+            {
+              "y": 0,
+              "m": 0,
+              "d": 0
+            }
+          ]
+        },
+        "ArchiMate:ObjectReplication": {
+          "objrepls": [
+            "long",
+            0
+          ],
+          "objrepl": [
+            "enum",
+            {
+              "literal": "ort_default",
+              "ordinal": 0
+            }
+          ]
+        },
+        "ArchiMate:RelatedElements": {
+          "relatedGoals": [
+            "set",
+            []
+          ],
+          "relatedPrinciples": [
+            "set",
+            []
+          ],
+          "relatedGuidelines": [
+            "set",
+            []
+          ]
+        },
+        "ArchiMate:RelatedWorkpackages": {
+          "related_programs": [
+            "set",
+            []
+          ],
+          "related_deliverables": [
+            "set",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "ArchiMate:BusinessContract": {
+          "description": [
+            "notype",
+            "null"
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "01cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_Lane",
+      "objectName": {
+        "en": "إدارة التميز المؤسسي"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_Lane": {},
+        "BPMN:BPMN_PrimaryObject": {
+          "primaryResourceRole": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:LCGPALaneProfile": {
+          "ResponsiblePerson": [
+            "link",
+            {
+              "title": "",
+              "location": ""
+            }
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "01e56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_ProcessScheme",
+      "objectName": {
+        "en": "تجريبي رامي جديد"
+      },
+      "updatedAt": "2025-02-18T14:12:38Z",
+      "updatedAtAggregated": "2025-02-18T14:12:38Z",
+      "profiles": {
+        "BPMN:BPMN_CallableElement": {},
+        "BPMN:BPMN_PrimaryObject": {
+          "primaryResourceRole": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_Process": {
+          "isExecutable": [
+            "bool",
+            false
+          ],
+          "processType": [
+            "enum",
+            {
+              "literal": "None",
+              "ordinal": 0
+            }
+          ],
+          "isClosed": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:LCGPAProcessProfile": {
+          "Processgoal": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "Test": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "BPMN:LCGPAProcessSchemeProfile": {
+          "ProcessPriority": [
+            "enum",
+            {
+              "literal": "Medium",
+              "ordinal": 1
+            }
+          ],
+          "ProcessRisks": [
+            "list",
+            []
+          ],
+          "ProcessOwnerStakeholders": [
+            "list",
+            [
+              [
+                "link",
+                {
+                  "title": "",
+                  "object": "963e00f5-89dc-ef11-af36-ac198e43b268"
+                }
+              ]
+            ]
+          ],
+          "ProcessCode": [
+            "string",
+            {
+              "en": "qe-123"
+            }
+          ],
+          "ProcessConsultedStakeholders": [
+            "list",
+            [
+              [
+                "link",
+                {
+                  "title": "",
+                  "object": "963e00f5-89dc-ef11-af36-ac198e43b268"
+                }
+              ]
+            ]
+          ],
+          "ProcessClassification": [
+            "enum",
+            {
+              "literal": "Supportive",
+              "ordinal": 1
+            }
+          ],
+          "ProcessScope": [
+            "string",
+            {
+              "en": "مستوى القطاعات الرئيسية"
+            }
+          ],
+          "ProcessKPIs": [
+            "list",
+            []
+          ],
+          "ProcessTrigger": [
+            "html",
+            {
+              "en": "<span style=\" font-size: 10pt;\">&#1575;&#1604;&#1578;&#1608;&#1575;&#1589;&#1604; &#1593;&#1576;&#1585; &#1575;&#1604;&#1576;&#1585;&#1610;&#1583; &#1575;&#1604;&#1575;&#1604;&#1603;&#1578;&#1585;&#1608;&#1606;&#1610;</span><span style=\" font-size: 10pt; font-family: Arial;\">&nbsp;<p style=\"margin-top: 3pt;\"></span>"
+            }
+          ],
+          "ProcessInformedStakeholders": [
+            "list",
+            [
+              [
+                "link",
+                {
+                  "title": "",
+                  "object": "963e00f5-89dc-ef11-af36-ac198e43b268"
+                }
+              ]
+            ]
+          ],
+          "ProcessObjective": [
+            "string",
+            {
+              "en": "يهدف هذا الإجراء إلى التواصل الفعال"
+            }
+          ]
+        },
+        "Component:AbstractScheme": {},
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0249c0ae-feed-ef11-af38-d774b3a703c7",
+      "type": "ArchiMate:BusinessContract",
+      "objectName": {
+        "en": "Contract"
+      },
+      "updatedAt": "2025-02-27T12:23:48Z",
+      "updatedAtAggregated": "2025-02-27T12:23:48Z",
+      "profiles": {
+        "ArchiMate:BusinessObject": {
+          "description": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "ArchiMate:LCGPAPolicyProfile": {
+          "Description": [
+            "html",
+            {
+              "en": "<span style=\" font-size: 10pt;\">&#1610;&#1580;&#1576; &#1593;&#1604;&#1609; &#1585;&#1572;&#1587;&#1575;&#1569; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1575;&#1578; &#1602;&#1610;&#1575;&#1587; &#1571;&#1583;&#1575;&#1569; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1575;&#1578; - &#1603;&#1604;&#1612; &#1581;&#1587;&#1576; &#1575;&#1582;&#1578;&#1589;&#1575;&#1589;&#1607; - &#1605;&#1606; &#1582;&#1604;&#1575;&#1604; &#1583;&#1585;&#1575;&#1587;&#1577; &#1608;&#1578;&#1581;&#1604;&#1610;&#1604; &#1605;&#1575; &#1610;&#1604;&#1610;</span><span style=\" font-size: 10pt; font-family: Arial;\">: &nbsp;&nbsp;<p style=\"margin-top: 3pt;\"><ul style=\"margin-top: 0pt; margin-bottom: 0pt;\">&#1606;&#1578;&#1575;&#1574;&#1580;<li> &#1575;&#1587;&#1578;&#1576;&#1610;&#1575;&#1606; &#1575;&#1604;&#1585;&#1590;&#1575; &#1593;&#1606; &#1582;&#1583;&#1605;&#1575;&#1578; &#1608;&#1571;&#1593;&#1605;&#1575;&#1604; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1575;&#1578;<span style=\" font-family: Arial;\">. </span></li>&#1606;&#1578;&#1575;&#1574;&#1580;<li> &#1605;&#1572;&#1588;&#1585;&#1575;&#1578; &#1571;&#1583;&#1575;&#1569; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1593;&#1575;&#1605;&#1577;&#1548; &#1575;&#1604;&#1578;&#1608;&#1580;&#1607;&#1575;&#1578; &#1575;&#1604;&#1573;&#1587;&#1578;&#1585;&#1575;&#1578;&#1610;&#1580;&#1610;&#1577;&#1548; &#1575;&#1604;&#1571;&#1607;&#1583;&#1575;&#1601; &#1575;&#1604;&#1573;&#1587;&#1578;&#1585;&#1575;&#1578;&#1610;&#1580;&#1610;&#1577;<span style=\" font-family: Arial;\">. &nbsp;</span></li>&#1606;&#1578;&#1575;&#1574;&#1580;<li> &#1605;&#1572;&#1588;&#1585;&#1575;&#1578; &#1571;&#1583;&#1575;&#1569; &#1575;&#1604;&#1573;&#1580;&#1585;&#1575;&#1569;&#1575;&#1578; &#1575;&#1604;&#1605;&#1593;&#1578;&#1605;&#1583;&#1577;&#1548; &#1606;&#1578;&#1575;&#1574;&#1580; &#1605;&#1585;&#1575;&#1580;&#1593;&#1577; &#1571;&#1591;&#1585; &#1593;&#1605;&#1604;/ &#1605;&#1606;&#1607;&#1580;&#1610;&#1575;&#1578; &#1575;&#1604;&#1573;&#1583;&#1575;&#1585;&#1577; &#1575;&#1604;&#1593;&#1575;&#1605;&#1577; &#1604;&#1578;&#1602;&#1606;&#1610;&#1577; &#1575;&#1604;&#1605;&#1593;&#1604;&#1608;&#1605;&#1575;&#1578;<span style=\" font-family: Arial;\">. </span></li>&#1583;&#1585;&#1575;&#1587;&#1575;&#1578;<li> &#1575;&#1604;&#1605;&#1602;&#1575;&#1585;&#1606;&#1577;<span style=\" font-family: Arial;\">. </span></li>&#1605;&#1602;&#1578;&#1585;&#1581;&#1575;&#1578;<li> &#1575;&#1604;&#1608;&#1581;&#1583;&#1575;&#1578; &#1575;&#1604;&#1578;&#1606;&#1592;&#1610;&#1605;&#1610;&#1577; (&#1590;&#1605;&#1606; &#1575;&#1604;&#1575;&#1587;&#1578;&#1576;&#1610;&#1575;&#1606;)<span style=\" font-family: Arial;\">. </span></li>&#1575;&#1604;&#1582;&#1591;&#1577;<li> &#1575;&#1604;&#1578;&#1606;&#1601;&#1610;&#1584;&#1610;&#1577; &#1604;&#1604;&#1587;&#1606;&#1577; &#1575;&#1604;&#1587;&#1575;&#1576;&#1602;&#1577; / &#1601;&#1585;&#1589; &#1575;&#1604;&#1578;&#1581;&#1587;&#1610;&#1606; &#1604;&#1604;&#1587;&#1606;&#1577; &#1575;&#1604;&#1587;&#1575;&#1576;&#1602;&#1577;<span style=\" font-family: Arial;\">. </ul>&nbsp;<p style=\"margin-top: 3pt;\" align=\"right\">&#1576;&#1575;&#1604;&#1573;&#1590;&#1575;&#1601;&#1577; &#1573;&#1604;&#1609; &#1571;&#1610; &#1605;&#1583;&#1582;&#1604;&#1575;&#1578; &#1571;&#1582;&#1585;&#1609; &#1602;&#1583; &#1578;&#1590;&#1610;&#1601; &#1602;&#1610;&#1605;&#1577; &#1604;&#1604;&#1578;&#1602;&#1610;&#1610;&#1605;<span style=\" font-family: Arial;\">. &nbsp;<p style=\"margin-top: 3pt;\" align=\"right\"></span></li>"
+            }
+          ]
+        },
+        "ArchiMate:LCGPAPolicyProfile2": {
+          "Order": [
+            "long",
+            4
+          ],
+          "Description": [
+            "notype",
+            "null"
+          ]
+        },
+        "ArchiMate:Lifetime": {
+          "end": [
+            "date",
+            {
+              "y": 0,
+              "m": 0,
+              "d": 0
+            }
+          ],
+          "start": [
+            "date",
+            {
+              "y": 0,
+              "m": 0,
+              "d": 0
+            }
+          ]
+        },
+        "ArchiMate:ObjectReplication": {
+          "objrepls": [
+            "long",
+            0
+          ],
+          "objrepl": [
+            "enum",
+            {
+              "literal": "ort_default",
+              "ordinal": 0
+            }
+          ]
+        },
+        "ArchiMate:RelatedElements": {
+          "relatedGoals": [
+            "set",
+            []
+          ],
+          "relatedPrinciples": [
+            "set",
+            []
+          ],
+          "relatedGuidelines": [
+            "set",
+            []
+          ]
+        },
+        "ArchiMate:RelatedWorkpackages": {
+          "related_programs": [
+            "set",
+            []
+          ],
+          "related_deliverables": [
+            "set",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "ArchiMate:BusinessContract": {
+          "description": [
+            "notype",
+            "null"
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "03cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_SequenceFlow",
+      "objectName": {
+        "en": ""
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_SequenceFlow": {
+          "isImmediate": [
+            "bool",
+            false
+          ]
+        },
+        "Component:AbstractRelation": {},
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "03e56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_DataInput",
+      "objectName": {
+        "en": "مدخل تجريبي ثاني"
+      },
+      "updatedAt": "2025-02-11T07:37:06Z",
+      "updatedAtAggregated": "2025-02-11T07:37:06Z",
+      "profiles": {
+        "BPMN:BPMN_DataInput": {
+          "isCollection": [
+            "bool",
+            false
+          ],
+          "structureRef": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_ItemAwareElement": {
+          "itemSubjectRef": [
+            "struct",
+            {
+              "isCollection": [
+                "bool",
+                false
+              ],
+              "itemKind": [
+                "enum",
+                {
+                  "literal": "Physical",
+                  "ordinal": 0
+                }
+              ],
+              "import": [
+                "struct",
+                {
+                  "importType": [
+                    "string",
+                    ""
+                  ],
+                  "location": [
+                    "string",
+                    ""
+                  ],
+                  "namespace": [
+                    "string",
+                    ""
+                  ]
+                }
+              ],
+              "structureRef": [
+                "struct",
+                {
+                  "text": [
+                    "string",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "BPMN:LCGPADataInputProfile": {
+          "DataInputSource": [
+            "string",
+            {
+              "en": "هذا مصدر نصي"
+            }
+          ],
+          "DataInputCommunicationChannel": [
+            "string",
+            {
+              "en": "البريد الالكتروني"
+            }
+          ],
+          "DataInputSourcesLinks": [
+            "list",
+            [
+              [
+                "link",
+                {
+                  "title": "",
+                  "object": "a4326371-68e6-ef11-af38-d774b3a703c7"
+                }
+              ]
+            ]
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "04cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_SequenceFlow",
+      "objectName": {
+        "en": ""
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_SequenceFlow": {
+          "isImmediate": [
+            "bool",
+            false
+          ]
+        },
+        "Component:AbstractRelation": {},
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "04e56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_DataOutput",
+      "objectName": {
+        "en": "المخرج الأول"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z",
+      "updatedAtAggregated": "2025-01-27T08:37:50Z",
+      "profiles": {
+        "BPMN:BPMN_DataOutput": {
+          "isCollection": [
+            "bool",
+            false
+          ],
+          "structureRef": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_ItemAwareElement": {
+          "itemSubjectRef": [
+            "struct",
+            {
+              "itemKind": [
+                "enum",
+                {
+                  "literal": "Physical",
+                  "ordinal": 0
+                }
+              ],
+              "isCollection": [
+                "bool",
+                false
+              ],
+              "structureRef": [
+                "struct",
+                {
+                  "text": [
+                    "string",
+                    ""
+                  ]
+                }
+              ],
+              "import": [
+                "struct",
+                {
+                  "importType": [
+                    "string",
+                    ""
+                  ],
+                  "location": [
+                    "string",
+                    ""
+                  ],
+                  "namespace": [
+                    "string",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "05e56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_DataOutput",
+      "objectName": {
+        "en": "المخرج الأول (2)"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z",
+      "updatedAtAggregated": "2025-01-27T08:37:50Z",
+      "profiles": {
+        "BPMN:BPMN_DataOutput": {
+          "isCollection": [
+            "bool",
+            false
+          ],
+          "structureRef": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_ItemAwareElement": {
+          "itemSubjectRef": [
+            "struct",
+            {
+              "itemKind": [
+                "enum",
+                {
+                  "literal": "Physical",
+                  "ordinal": 0
+                }
+              ],
+              "isCollection": [
+                "bool",
+                false
+              ],
+              "structureRef": [
+                "struct",
+                {
+                  "text": [
+                    "string",
+                    ""
+                  ]
+                }
+              ],
+              "import": [
+                "struct",
+                {
+                  "importType": [
+                    "string",
+                    ""
+                  ],
+                  "location": [
+                    "string",
+                    ""
+                  ],
+                  "namespace": [
+                    "string",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "06cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_Task",
+      "objectName": {
+        "en": "2. الخطوة الثانية"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_Activity": {
+          "completionQuantity": [
+            "long",
+            1
+          ],
+          "startQuantity": [
+            "long",
+            1
+          ],
+          "isForCompensation": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_FlowNode": {},
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:LCGPAProcessesProfile": {
+          "Policy": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "Processgoal": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "input": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "output": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "BPMN:LCGPATaskProfile": {
+          "AdditionalStepAssignee": [
+            "list",
+            []
+          ],
+          "Description": [
+            "html",
+            {
+              "en": ""
+            }
+          ],
+          "TaskCommunicationChannelString": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "TaskCommunicationChannelLink": [
+            "link",
+            {
+              "title": "",
+              "location": ""
+            }
+          ],
+          "EstimatedDuration": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "TaskFormsString": [
+            "html",
+            {
+              "en": ""
+            }
+          ],
+          "TaskForms": [
+            "list",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "07cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_StartEvent",
+      "objectName": {
+        "en": "Start event"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_CatchEvent": {
+          "parallelMultiple": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:BPMN_Event": {},
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_FlowNode": {},
+        "BPMN:BPMN_StartEvent": {
+          "isInterrupting": [
+            "bool",
+            true
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "07e56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_DataAssociation",
+      "objectName": {
+        "en": ""
+      },
+      "updatedAt": "2025-01-27T08:37:50Z",
+      "updatedAtAggregated": "2025-01-27T08:37:50Z",
+      "profiles": {
+        "BPMN:BPMN_DataAssociation": {},
+        "BPMN:BPMN_DirectionOfAssociation": {
+          "associationDirection": [
+            "enum",
+            {
+              "literal": "None",
+              "ordinal": 0
+            }
+          ]
+        },
+        "Component:AbstractRelation": {},
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "08cba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_Task",
+      "objectName": {
+        "en": "1.الخطوة الأولى"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_Activity": {
+          "completionQuantity": [
+            "long",
+            1
+          ],
+          "startQuantity": [
+            "long",
+            1
+          ],
+          "isForCompensation": [
+            "bool",
+            false
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_FlowNode": {},
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:LCGPAProcessesProfile": {
+          "Policy": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "Processgoal": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "input": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "output": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "BPMN:LCGPATaskProfile": {
+          "AdditionalStepAssignee": [
+            "list",
+            []
+          ],
+          "Description": [
+            "html",
+            {
+              "en": ""
+            }
+          ],
+          "TaskCommunicationChannelString": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "TaskCommunicationChannelLink": [
+            "link",
+            {
+              "title": "",
+              "object": "a4326371-68e6-ef11-af38-d774b3a703c7"
+            }
+          ],
+          "EstimatedDuration": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "TaskFormsString": [
+            "html",
+            {
+              "en": ""
+            }
+          ],
+          "TaskForms": [
+            "list",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0949c0ae-feed-ef11-af38-d774b3a703c7",
+      "type": "ArchiMate:AbstractFolder",
+      "objectName": {
+        "neutral": "تجريبي رامي جديد"
+      },
+      "updatedAt": "2025-02-18T14:12:38Z",
+      "updatedAtAggregated": "2025-02-18T14:12:38Z",
+      "profiles": {
+        "Component:AbstractFolder": {},
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0acba6c9-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_ProcessScheme",
+      "objectName": {
+        "en": "إجراء ثاني (7)"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_CallableElement": {},
+        "BPMN:BPMN_PrimaryObject": {
+          "primaryResourceRole": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_Process": {
+          "isExecutable": [
+            "bool",
+            false
+          ],
+          "isClosed": [
+            "bool",
+            false
+          ],
+          "processType": [
+            "enum",
+            {
+              "literal": "None",
+              "ordinal": 0
+            }
+          ]
+        },
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "BPMN:LCGPAProcessProfile": {
+          "Test": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "Processgoal": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "BPMN:LCGPAProcessSchemeProfile": {
+          "ProcessInformedStakeholders": [
+            "list",
+            []
+          ],
+          "ProcessObjective": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "ProcessKPIs": [
+            "list",
+            []
+          ],
+          "ProcessRisks": [
+            "list",
+            []
+          ],
+          "ProcessScope": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "ProcessPriority": [
+            "enum",
+            {
+              "literal": "High",
+              "ordinal": 0
+            }
+          ],
+          "ProcessConsultedStakeholders": [
+            "list",
+            []
+          ],
+          "ProcessCode": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "ProcessClassification": [
+            "enum",
+            {
+              "literal": "Primary",
+              "ordinal": 0
+            }
+          ],
+          "ProcessOwnerStakeholders": [
+            "list",
+            []
+          ],
+          "ProcessTrigger": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Component:AbstractScheme": {},
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0ae56eea-89dc-ef11-af36-ac198e43b268",
+      "type": "BPMN:BPMN_LaneSet",
+      "objectName": {
+        "en": "Lane set"
+      },
+      "updatedAt": "2025-01-27T08:37:50Z",
+      "updatedAtAggregated": "2025-01-27T08:37:50Z",
+      "profiles": {
+        "BPMN:BPMN_LaneSet": {},
+        "BPMN:BPMN_PrimaryObject": {
+          "primaryResourceRole": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_ResourceAssociations": {
+          "sharedResourceRefs": [
+            "list",
+            []
+          ],
+          "sharedResourceRoleRefs": [
+            "list",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0b49c0ae-feed-ef11-af38-d774b3a703c7",
+      "type": "ArchiMate:MotivationScheme",
+      "objectName": {
+        "en": "المخاطر"
+      },
+      "updatedAt": "2025-02-18T14:12:38Z",
+      "updatedAtAggregated": "2025-02-18T14:12:38Z",
+      "profiles": {
+        "ArchiMate:MotivationScheme": {},
+        "Component:AbstractScheme": {},
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0c077344-6c5a-f011-af45-ac198e43b268",
+      "type": "BPMN:BPMN_DataInput",
+      "objectName": {
+        "en": "شعار وبيانات تضمين متطلبات المشاركة الاقتصادية  بمنافسة عالية القيمة"
+      },
+      "updatedAt": "2025-07-06T13:35:44Z",
+      "updatedAtAggregated": "2025-07-06T13:35:44Z",
+      "profiles": {
+        "BPMN:BPMN_DataInput": {
+          "isCollection": [
+            "bool",
+            false
+          ],
+          "structureRef": [
+            "object",
+            null
+          ]
+        },
+        "BPMN:BPMN_FlowElement": {},
+        "BPMN:BPMN_ItemAwareElement": {
+          "itemSubjectRef": [
+            "struct",
+            {
+              "itemKind": [
+                "enum",
+                {
+                  "literal": "Physical",
+                  "ordinal": 0
+                }
+              ],
+              "isCollection": [
+                "bool",
+                false
+              ],
+              "import": [
+                "struct",
+                {
+                  "namespace": [
+                    "string",
+                    ""
+                  ],
+                  "location": [
+                    "string",
+                    ""
+                  ],
+                  "importType": [
+                    "string",
+                    ""
+                  ]
+                }
+              ],
+              "structureRef": [
+                "struct",
+                {
+                  "text": [
+                    "string",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "BPMN:LCGPADataInputProfile": {
+          "DataInputCommunicationChannel": [
+            "string",
+            {
+              "en": "البريد الالكتروني "
+            }
+          ],
+          "DataInputSource": [
+            "string",
+            {
+              "en": "الإدارة العامة لتطوير الاعمال (الإدارة القطاعية المعنية) "
+            }
+          ],
+          "DataInputSourcesLinks": [
+            "list",
+            []
+          ]
+        },
+        "Component:Interlink": {
+          "interlink": [
+            "set",
+            []
+          ]
+        },
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    },
+    {
+      "id": "0caf4ac3-5b8b-f011-af47-ac198e43b268",
+      "type": "BPMN:BPMN_ProcessSchemeView",
+      "objectName": {
+        "en": "إجراء ثاني (2)"
+      },
+      "updatedAt": "2025-09-06T19:58:17Z",
+      "updatedAtAggregated": "2025-09-06T19:58:17Z",
+      "profiles": {
+        "BPMN:BPMN_ViewInfo": {
+          "versionInternal": [
+            "long",
+            1
+          ],
+          "status": [
+            "enum",
+            {
+              "literal": "Draft",
+              "ordinal": 0
+            }
+          ],
+          "changes": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "lastChanged": [
+            "date",
+            {
+              "y": 0,
+              "m": 0,
+              "d": 0
+            }
+          ],
+          "version": [
+            "string",
+            {
+              "en": ""
+            }
+          ],
+          "author": [
+            "string",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Component:AbstractView": {},
+        "Component:SemanticView": {},
+        "Component:Standard": {
+          "urls": [
+            "list",
+            []
+          ]
+        },
+        "Component:StandardDocumentation": {},
+        "Base:MM_Object": {},
+        "Base:DocumentationTemplate": {}
+      },
+      "documentation": {
+        "Component:StandardDocumentation": {
+          "doc": [
+            "html",
+            {
+              "en": ""
+            }
+          ]
+        },
+        "Base:DocumentationTemplate": {}
+      },
+      "documents": []
+    }
+  ],
+  "_offset": 0,
+  "_limit": 20
+}

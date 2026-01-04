@@ -1,0 +1,288 @@
+{
+    "nodes": [
+        {
+            "id": "node-001",
+            "name": "AppServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure",
+            "description": "Primary application server hosting loan management services"
+        },
+        {
+            "id": "node-002",
+            "name": "AppServer-02",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure",
+            "description": "Secondary application server for credit scoring"
+        },
+        {
+            "id": "node-003",
+            "name": "DBServer-01",
+            "type": "TechnologyNode",
+            "layer": "Technology",
+            "category": "Infrastructure",
+            "description": "Database server hosting loan and credit databases"
+        },
+        {
+            "id": "node-004",
+            "name": "LoanDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data",
+            "description": "Loan data repository"
+        },
+        {
+            "id": "node-005",
+            "name": "CreditDB",
+            "type": "TechnologyArtifact",
+            "layer": "Technology",
+            "category": "Data",
+            "description": "Credit history and scoring data repository"
+        },
+        {
+            "id": "app-001",
+            "name": "Loan Management System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core",
+            "description": "Primary system for managing loan lifecycle"
+        },
+        {
+            "id": "app-002",
+            "name": "Credit Scoring System",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Core",
+            "description": "System for evaluating credit risk"
+        },
+        {
+            "id": "app-003",
+            "name": "Notification Service",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Support",
+            "description": "Service for sending notifications to customers and staff"
+        },
+        {
+            "id": "app-004",
+            "name": "Customer Portal",
+            "type": "ApplicationComponent",
+            "layer": "Application",
+            "category": "Frontend",
+            "description": "Web portal for customer interactions"
+        },
+        {
+            "id": "svc-001",
+            "name": "Loan Management Service",
+            "type": "ApplicationService",
+            "layer": "Application",
+            "category": "Service",
+            "description": "Core service for loan operations"
+        },
+        {
+            "id": "svc-002",
+            "name": "Credit Scoring Service",
+            "type": "ApplicationService",
+            "layer": "Application",
+            "category": "Service",
+            "description": "Service providing credit risk evaluation"
+        },
+        {
+            "id": "svc-003",
+            "name": "Notification Service",
+            "type": "ApplicationService",
+            "layer": "Application",
+            "category": "Service",
+            "description": "Service for sending notifications"
+        },
+        {
+            "id": "proc-001",
+            "name": "Loan Application Processing",
+            "type": "BusinessProcess",
+            "layer": "Business",
+            "category": "Core",
+            "description": "End-to-end process for loan applications"
+        },
+        {
+            "id": "proc-002",
+            "name": "Loan Approval & Disbursement",
+            "type": "BusinessProcess",
+            "layer": "Business",
+            "category": "Core",
+            "description": "Process for approving and disbursing loans"
+        },
+        {
+            "id": "proc-003",
+            "name": "Credit Risk Assessment",
+            "type": "BusinessProcess",
+            "layer": "Business",
+            "category": "Support",
+            "description": "Process for evaluating customer credit worthiness"
+        },
+        {
+            "id": "role-001",
+            "name": "Loan Officer",
+            "type": "BusinessRole",
+            "layer": "Business",
+            "category": "Actor",
+            "description": "Staff member responsible for processing loans"
+        },
+        {
+            "id": "role-002",
+            "name": "Finance Manager",
+            "type": "BusinessRole",
+            "layer": "Business",
+            "category": "Actor",
+            "description": "Manager responsible for loan approval decisions"
+        },
+        {
+            "id": "role-003",
+            "name": "Customer",
+            "type": "BusinessRole",
+            "layer": "Business",
+            "category": "Actor",
+            "description": "External customer applying for loans"
+        }
+    ],
+    "relationships": [
+        {
+            "from": "app-001",
+            "to": "node-001",
+            "type": "AssignedTo",
+            "description": "Loan Management System is deployed on AppServer-01"
+        },
+        {
+            "from": "app-003",
+            "to": "node-001",
+            "type": "AssignedTo",
+            "description": "Notification Service is deployed on AppServer-01"
+        },
+        {
+            "from": "app-002",
+            "to": "node-002",
+            "type": "AssignedTo",
+            "description": "Credit Scoring System is deployed on AppServer-02"
+        },
+        {
+            "from": "node-004",
+            "to": "node-003",
+            "type": "AssignedTo",
+            "description": "LoanDB is hosted on DBServer-01"
+        },
+        {
+            "from": "node-005",
+            "to": "node-003",
+            "type": "AssignedTo",
+            "description": "CreditDB is hosted on DBServer-01"
+        },
+        {
+            "from": "app-001",
+            "to": "node-004",
+            "type": "AccessRelationship",
+            "description": "Loan Management System accesses LoanDB"
+        },
+        {
+            "from": "app-002",
+            "to": "node-005",
+            "type": "AccessRelationship",
+            "description": "Credit Scoring System accesses CreditDB"
+        },
+        {
+            "from": "app-001",
+            "to": "svc-001",
+            "type": "RealizationRelationship",
+            "description": "Loan Management System realizes Loan Management Service"
+        },
+        {
+            "from": "app-002",
+            "to": "svc-002",
+            "type": "RealizationRelationship",
+            "description": "Credit Scoring System realizes Credit Scoring Service"
+        },
+        {
+            "from": "app-003",
+            "to": "svc-003",
+            "type": "RealizationRelationship",
+            "description": "Notification Service realizes Notification Service"
+        },
+        {
+            "from": "app-001",
+            "to": "app-002",
+            "type": "ServingRelationship",
+            "description": "Loan Management System depends on Credit Scoring System for risk evaluation"
+        },
+        {
+            "from": "app-004",
+            "to": "app-001",
+            "type": "ServingRelationship",
+            "description": "Customer Portal depends on Loan Management System"
+        },
+        {
+            "from": "svc-001",
+            "to": "proc-001",
+            "type": "ServingRelationship",
+            "description": "Loan Management Service supports Loan Application Processing"
+        },
+        {
+            "from": "svc-002",
+            "to": "proc-001",
+            "type": "ServingRelationship",
+            "description": "Credit Scoring Service supports Loan Application Processing"
+        },
+        {
+            "from": "svc-003",
+            "to": "proc-001",
+            "type": "ServingRelationship",
+            "description": "Notification Service supports Loan Application Processing"
+        },
+        {
+            "from": "svc-001",
+            "to": "proc-002",
+            "type": "ServingRelationship",
+            "description": "Loan Management Service supports Loan Approval & Disbursement"
+        },
+        {
+            "from": "svc-002",
+            "to": "proc-003",
+            "type": "ServingRelationship",
+            "description": "Credit Scoring Service supports Credit Risk Assessment"
+        },
+        {
+            "from": "proc-001",
+            "to": "role-001",
+            "type": "AssignedTo",
+            "description": "Loan Officer performs Loan Application Processing"
+        },
+        {
+            "from": "proc-002",
+            "to": "role-002",
+            "type": "AssignedTo",
+            "description": "Finance Manager performs Loan Approval & Disbursement"
+        },
+        {
+            "from": "proc-001",
+            "to": "role-003",
+            "type": "ServingRelationship",
+            "description": "Loan Application Processing serves Customer"
+        },
+        {
+            "from": "role-001",
+            "to": "app-001",
+            "type": "UsedBy",
+            "description": "Loan Officer uses Loan Management System"
+        },
+        {
+            "from": "role-002",
+            "to": "app-001",
+            "type": "UsedBy",
+            "description": "Finance Manager uses Loan Management System"
+        },
+        {
+            "from": "role-003",
+            "to": "app-004",
+            "type": "UsedBy",
+            "description": "Customer uses Customer Portal"
+        }
+    ]
+}
