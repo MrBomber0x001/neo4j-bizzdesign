@@ -78,7 +78,6 @@ async def analyze(request: Request):
     question = data.get("question", "")
 
     try:
-        # Get LLM to decide function
         prompt = FUNCTION_CALLING_TEMPLATE.format(
             functions=function_handler.get_functions_description(),
             question=question
@@ -90,9 +89,7 @@ async def analyze(request: Request):
         if "function" in parsed:
             func_name = parsed["function"]
             arguments = parsed["arguments"]
-
             result = function_handler.execute_function(func_name, arguments)
-
             return {
                 "success": True,
                 "function_called": func_name,
@@ -124,15 +121,9 @@ async def analyze(request: Request):
 async def get_systems():
     """Get list of all systems"""
     try:
-        analyzer = function_handler.analyzer
-        with analyzer.driver.session() as session:
-            systems = session.run("""
-                MATCH (s:System)
-                RETURN s.id as id, s.name as name
-                ORDER BY s.name
-            """).data()
-
-            return {"systems": systems}
+        db = function_handler.analyzer.db
+        systems = list(db.systems.find({}, {"_id": 1, "name": 1}).sort("name", 1))
+        return {"systems": [{"id": s["_id"], "name": s["name"]} for s in systems]}
     except Exception as e:
         return {"error": str(e), "systems": []}
 
@@ -141,36 +132,28 @@ async def get_systems():
 async def stats(system_id: str = None):
     """Get architecture statistics for a specific system"""
     try:
-        analyzer = function_handler.analyzer
-        with analyzer.driver.session() as session:
+        db = function_handler.analyzer.db
+        match_filter = {"system_id": system_id} if system_id else {}
 
-            where_clause = "WHERE n.system_id = $system_id" if system_id else ""
-            params = {"system_id": system_id} if system_id else {}
+        # Count by layer
+        pipeline = [
+            {"$match": match_filter} if match_filter else {"$match": {}},
+            {"$group": {"_id": "$layer", "count": {"$sum": 1}}},
+            {"$sort": {"_id": 1}}
+        ]
+        layer_stats = list(db.elements.aggregate(pipeline))
+        by_layer = [{"layer": s["_id"], "count": s["count"]} for s in layer_stats]
 
-            stats = session.run(f"""
-                MATCH (n:ArchimateElement)
-                {where_clause}
-                RETURN n.layer as layer, count(n) as count
-                ORDER BY layer
-            """, **params).data()
+        total = db.elements.count_documents(match_filter)
 
-            total = session.run(f"""
-                MATCH (n:ArchimateElement)
-                {where_clause}
-                RETURN count(n) as count
-            """, **params).single()["count"]
+        rel_filter = {"system_id": system_id} if system_id else {}
+        rel_count = db.relationships.count_documents(rel_filter)
 
-            rel_count = session.run(f"""
-                MATCH (n:ArchimateElement)-[r]->(m:ArchimateElement)
-                {where_clause.replace('n.', 'n.').replace('WHERE', 'WHERE')}
-                RETURN count(r) as count
-            """, **params).single()["count"]
-
-            return {
-                "by_layer": stats,
-                "total_nodes": total,
-                "total_relationships": rel_count
-            }
+        return {
+            "by_layer": by_layer,
+            "total_nodes": total,
+            "total_relationships": rel_count
+        }
     except Exception as e:
         return {"error": str(e)}
 
@@ -179,55 +162,37 @@ async def stats(system_id: str = None):
 async def get_graph(system_id: str = None):
     """Get graph data for visualization (filtered by system)"""
     try:
-        analyzer = function_handler.analyzer
-        with analyzer.driver.session() as session:
+        db = function_handler.analyzer.db
+        match_filter = {"system_id": system_id} if system_id else {}
 
-            where_clause = "WHERE n.system_id = $system_id" if system_id else ""
-            params = {"system_id": system_id} if system_id else {}
+        # Get nodes
+        elements = list(db.elements.find(match_filter))
+        nodes = [{
+            "id": e["_id"],
+            "name": e["name"],
+            "type": e["type"],
+            "layer": e["layer"],
+            "category": e.get("category", ""),
+            "system_id": e.get("system_id", "")
+        } for e in elements]
 
-            # Get nodes
-            nodes_result = session.run(f"""
-                MATCH (n:ArchimateElement)
-                {where_clause}
-                RETURN n.id as id, n.name as name, n.type as type, 
-                       n.layer as layer, n.category as category, n.system_id as system_id
-            """, **params)
+        print(f"✅ Loaded {len(nodes)} nodes for system: {system_id or 'all'}")
 
-            nodes = []
-            for record in nodes_result:
-                nodes.append({
-                    "id": record["id"],
-                    "name": record["name"],
-                    "type": record["type"],
-                    "layer": record["layer"],
-                    "category": record.get("category", ""),
-                    "system_id": record.get("system_id", "")
-                })
+        # Get relationships
+        rel_filter = {"system_id": system_id} if system_id else {}
+        rels = list(db.relationships.find(rel_filter))
+        links = [{
+            "source": r["source"],
+            "target": r["target"],
+            "type": r["type"]
+        } for r in rels]
 
-            print(
-                f"✅ Loaded {len(nodes)} nodes for system: {system_id or 'all'}")
+        print(f"✅ Loaded {len(links)} links")
 
-            # Get relationships
-            links_result = session.run(f"""
-                MATCH (source:ArchimateElement)-[r]->(target:ArchimateElement)
-                {where_clause.replace('n.', 'source.')}
-                RETURN source.id as source, target.id as target, type(r) as type
-            """, **params)
-
-            links = []
-            for record in links_result:
-                links.append({
-                    "source": record["source"],
-                    "target": record["target"],
-                    "type": record["type"]
-                })
-
-            print(f"✅ Loaded {len(links)} links")
-
-            return {
-                "nodes": nodes,
-                "links": links
-            }
+        return {
+            "nodes": nodes,
+            "links": links
+        }
     except Exception as e:
         print(f"❌ Graph error: {e}")
         import traceback
