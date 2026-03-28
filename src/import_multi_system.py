@@ -1,4 +1,4 @@
-from neo4j import GraphDatabase
+from pymongo import MongoClient
 import json
 import os
 from dotenv import load_dotenv
@@ -9,19 +9,18 @@ load_dotenv()
 
 class MultiSystemImporter:
     def __init__(self):
-        self.driver = GraphDatabase.driver(
-            os.getenv('NEO4J_URI'),
-            auth=(os.getenv('NEO4J_USERNAME'), os.getenv('NEO4J_PASSWORD'))
-        )
+        self.client = MongoClient(os.getenv('MONGODB_URI', 'mongodb://localhost:27017'))
+        self.db = self.client[os.getenv('MONGODB_DATABASE', 'archimate')]
 
     def close(self):
-        self.driver.close()
+        self.client.close()
 
     def clear_all(self):
         """Clear all data"""
-        with self.driver.session() as session:
-            session.run("MATCH (n) DETACH DELETE n")
-            print("✅ Cleared all existing data")
+        self.db.elements.drop()
+        self.db.relationships.drop()
+        self.db.systems.drop()
+        print("✅ Cleared all existing data")
 
     def import_system(self, file_path: str):
         """Import a single system architecture"""
@@ -33,66 +32,58 @@ class MultiSystemImporter:
 
         print(f"\n📦 Importing: {system_name} ({system_id})")
 
-        with self.driver.session() as session:
-            # Create system node
-            session.run("""
-                MERGE (s:System {id: $system_id})
-                SET s.name = $system_name
-            """, system_id=system_id, system_name=system_name)
+        # Upsert system document
+        self.db.systems.update_one(
+            {"_id": system_id},
+            {"$set": {"name": system_name}},
+            upsert=True
+        )
 
-            # Import nodes
-            for node in data['nodes']:
-                session.run("""
-                    CREATE (n:ArchimateElement:Node)
-                    SET n.id = $id,
-                        n.name = $name,
-                        n.type = $type,
-                        n.layer = $layer,
-                        n.category = $category,
-                        n.description = $description,
-                        n.system_id = $system_id
-                    WITH n
-                    MATCH (s:System {id: $system_id})
-                    CREATE (n)-[:BELONGS_TO]->(s)
-                """,
-                            id=node['id'],
-                            name=node['name'],
-                            type=node['type'],
-                            layer=node['layer'],
-                            category=node.get('category', ''),
-                            description=node.get('description', ''),
-                            system_id=system_id
-                            )
+        # Import elements
+        elements = []
+        for node in data['nodes']:
+            elements.append({
+                "_id": node['id'],
+                "name": node['name'],
+                "type": node['type'],
+                "layer": node['layer'],
+                "category": node.get('category', ''),
+                "description": node.get('description', ''),
+                "system_id": system_id
+            })
 
-            print(f"   ✅ Created {len(data['nodes'])} nodes")
+        if elements:
+            self.db.elements.insert_many(elements)
+        print(f"   ✅ Created {len(elements)} elements")
 
-            # Import relationships
-            for rel in data['relationships']:
-                session.run(f"""
-                    MATCH (source:ArchimateElement {{id: $source, system_id: $system_id}})
-                    MATCH (target:ArchimateElement {{id: $target, system_id: $system_id}})
-                    CREATE (source)-[:{rel['type']}]->(target)
-                """,
-                            source=rel['source'],
-                            target=rel['target'],
-                            system_id=system_id
-                            )
+        # Import relationships
+        rels = []
+        for rel in data['relationships']:
+            rels.append({
+                "source": rel['source'],
+                "target": rel['target'],
+                "type": rel['type'],
+                "system_id": system_id
+            })
 
-            print(f"   ✅ Created {len(data['relationships'])} relationships")
+        if rels:
+            self.db.relationships.insert_many(rels)
+        print(f"   ✅ Created {len(rels)} relationships")
 
         print(f"✅ Imported {system_name}")
 
     def create_indexes(self):
         """Create indexes for better query performance"""
-        with self.driver.session() as session:
-            session.run(
-                "CREATE INDEX IF NOT EXISTS FOR (n:ArchimateElement) ON (n.id)")
-            session.run(
-                "CREATE INDEX IF NOT EXISTS FOR (n:ArchimateElement) ON (n.name)")
-            session.run(
-                "CREATE INDEX IF NOT EXISTS FOR (n:ArchimateElement) ON (n.system_id)")
-            session.run("CREATE INDEX IF NOT EXISTS FOR (s:System) ON (s.id)")
-            print("✅ Created indexes")
+        self.db.elements.create_index("name")
+        self.db.elements.create_index("system_id")
+        self.db.elements.create_index("layer")
+        self.db.elements.create_index("type")
+        self.db.relationships.create_index("source")
+        self.db.relationships.create_index("target")
+        self.db.relationships.create_index("type")
+        self.db.relationships.create_index([("source", 1), ("type", 1)])
+        self.db.relationships.create_index([("target", 1), ("type", 1)])
+        print("✅ Created indexes")
 
 
 if __name__ == "__main__":
