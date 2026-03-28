@@ -1,364 +1,510 @@
-from neo4j import GraphDatabase
+from pymongo import MongoClient
 from typing import Dict, List, Any
 import os
+import re
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
 class ArchimateImpactAnalyzer:
-    """Impact analysis for ArchiMate architecture models"""
+    """Impact analysis for ArchiMate architecture models using MongoDB"""
 
     def __init__(self):
-        self.driver = GraphDatabase.driver(
-            os.getenv('NEO4J_URI'),
-            auth=(os.getenv('NEO4J_USERNAME'), os.getenv('NEO4J_PASSWORD'))
-        )
+        self.client = MongoClient(os.getenv('MONGODB_URI', 'mongodb://localhost:27017'))
+        self.db = self.client[os.getenv('MONGODB_DATABASE', 'archimate')]
 
     def close(self):
-        self.driver.close()
+        self.client.close()
+
+    def _find_element(self, name: str, filter_field: str, filter_value: str) -> dict:
+        """Find an element by name with case-insensitive contains match"""
+        return self.db.elements.find_one({
+            "name": {"$regex": re.escape(name), "$options": "i"},
+            filter_field: filter_value
+        })
+
+    def _find_targets_by_rel_type(self, source_id: str, rel_type: str, target_filter: dict = None) -> list:
+        """Find elements connected via outgoing relationships of a given type"""
+        rel_docs = list(self.db.relationships.find({"source": source_id, "type": rel_type}))
+        if not rel_docs:
+            return []
+        target_ids = [r["target"] for r in rel_docs]
+        query = {"_id": {"$in": target_ids}}
+        if target_filter:
+            query.update(target_filter)
+        return list(self.db.elements.find(query))
+
+    def _find_sources_by_rel_type(self, target_id: str, rel_type: str, source_filter: dict = None) -> list:
+        """Find elements connected via incoming relationships of a given type"""
+        rel_docs = list(self.db.relationships.find({"target": target_id, "type": rel_type}))
+        if not rel_docs:
+            return []
+        source_ids = [r["source"] for r in rel_docs]
+        query = {"_id": {"$in": source_ids}}
+        if source_filter:
+            query.update(source_filter)
+        return list(self.db.elements.find(query))
+
+    def _graph_lookup_outgoing(self, start_ids, initial_type, follow_type, max_depth=0):
+        """
+        Multi-hop outgoing traversal using $graphLookup.
+
+        Follows: start_ids -[initial_type]-> intermediate -[follow_type]-> ... -> targets
+
+        Returns (first_hop_targets, chain_targets) as sets of element IDs.
+        """
+        if not start_ids:
+            return set(), set()
+        if isinstance(start_ids, str):
+            start_ids = [start_ids]
+
+        pipeline = [
+            {"$match": {"source": {"$in": start_ids}, "type": initial_type}},
+            {"$graphLookup": {
+                "from": "relationships",
+                "startWith": "$target",
+                "connectFromField": "target",
+                "connectToField": "source",
+                "as": "chain",
+                "maxDepth": max_depth,
+                "restrictSearchWithMatch": {"type": follow_type}
+            }}
+        ]
+        results = list(self.db.relationships.aggregate(pipeline))
+
+        first_hop = set()
+        chain_ids = set()
+        for doc in results:
+            first_hop.add(doc["target"])
+            for rel in doc.get("chain", []):
+                chain_ids.add(rel["target"])
+        return first_hop, chain_ids
+
+    def _graph_lookup_incoming(self, start_ids, initial_type, follow_type, max_depth=0):
+        """
+        Multi-hop incoming traversal using $graphLookup.
+
+        Follows: targets <-[follow_type]- intermediate <-[initial_type]- start_ids
+
+        Returns (first_hop_sources, chain_sources) as sets of element IDs.
+        """
+        if not start_ids:
+            return set(), set()
+        if isinstance(start_ids, str):
+            start_ids = [start_ids]
+
+        pipeline = [
+            {"$match": {"target": {"$in": start_ids}, "type": initial_type}},
+            {"$graphLookup": {
+                "from": "relationships",
+                "startWith": "$source",
+                "connectFromField": "source",
+                "connectToField": "target",
+                "as": "chain",
+                "maxDepth": max_depth,
+                "restrictSearchWithMatch": {"type": follow_type}
+            }}
+        ]
+        results = list(self.db.relationships.aggregate(pipeline))
+
+        first_hop = set()
+        chain_ids = set()
+        for doc in results:
+            first_hop.add(doc["source"])
+            for rel in doc.get("chain", []):
+                chain_ids.add(rel["source"])
+        return first_hop, chain_ids
 
     def analyze_infrastructure_failure(self, node_name: str) -> Dict[str, Any]:
         """
         Analyze impact of infrastructure (server/database) failure
 
         Use Case: "If AppServer-01 goes down, what will be affected?"
-
-        Returns:
-            - Directly affected applications
-            - Indirectly affected applications  
-            - Affected business processes
-            - Affected users/roles
         """
-        with self.driver.session() as session:
-            # Find the infrastructure node
-            infrastructure = session.run("""
-                MATCH (n:ArchimateElement)
-                WHERE toLower(n.name) CONTAINS toLower($name)
-                  AND n.layer = 'Technology'
-                RETURN n.id as id, n.name as name, n.type as type
-                LIMIT 1
-            """, name=node_name).single()
+        infrastructure = self._find_element(node_name, "layer", "Technology")
 
-            if not infrastructure:
-                return {"error": f"Infrastructure node '{node_name}' not found"}
+        if not infrastructure:
+            return {"error": f"Infrastructure node '{node_name}' not found"}
 
-            # Get directly affected applications (deployed on this infrastructure)
-            directly_affected = session.run("""
-                MATCH (infra:ArchimateElement {id: $id})<-[:AssignedTo]-(app:ArchimateElement)
-                WHERE app.layer = 'Application'
-                RETURN DISTINCT app.name as name, app.type as type, app.description as description
-            """, id=infrastructure["id"]).data()
+        infra_id = infrastructure["_id"]
 
-            # Get applications that access data on this server
-            data_affected = session.run("""
-                MATCH (infra:ArchimateElement {id: $id})<-[:AssignedTo]-(data:ArchimateElement)
-                WHERE data.type = 'TechnologyArtifact'
-                MATCH (app:ArchimateElement)-[:AccessRelationship]->(data)
-                WHERE app.layer = 'Application'
-                RETURN DISTINCT app.name as name, app.type as type, 'Cannot access ' + data.name as reason
-            """, id=infrastructure["id"]).data()
+        # Direct apps assigned to this infra (single hop)
+        directly_affected = self._find_sources_by_rel_type(
+            infra_id, "AssignedTo", {"layer": "Application"}
+        )
+        directly_affected = [
+            {"name": a["name"], "type": a["type"], "description": a.get("description", "")}
+            for a in directly_affected
+        ]
 
-            # Combine direct impacts
-            all_direct = {
-                item["name"]: item for item in directly_affected + data_affected}.values()
+        # Apps that access data artifacts on this server via $graphLookup (2-hop):
+        # infra <-[AssignedTo]- artifacts <-[AccessRelationship]- apps
+        artifact_ids, data_app_ids = self._graph_lookup_incoming(
+            [infra_id], "AssignedTo", "AccessRelationship"
+        )
+        data_app_elements = list(self.db.elements.find({
+            "_id": {"$in": list(data_app_ids)}, "layer": "Application"
+        }))
+        artifact_names = {a["_id"]: a["name"] for a in self.db.elements.find({
+            "_id": {"$in": list(artifact_ids)}
+        })} if artifact_ids else {}
+        # Map apps to their accessed artifacts for reason text
+        access_rels = list(self.db.relationships.find({
+            "source": {"$in": list(data_app_ids)}, "type": "AccessRelationship",
+            "target": {"$in": list(artifact_ids)}
+        })) if data_app_ids and artifact_ids else []
+        app_artifact_map = {r["source"]: artifact_names.get(r["target"], "") for r in access_rels}
+        data_affected = [{
+            "name": app["name"], "type": app["type"],
+            "reason": f"Cannot access {app_artifact_map.get(app['_id'], '')}"
+        } for app in data_app_elements]
 
-            # Get indirectly affected applications (depend on directly affected ones)
-            indirectly_affected = session.run("""
-                MATCH (infra:ArchimateElement {id: $id})<-[:AssignedTo]-(affected:ArchimateElement)
-                WHERE affected.layer = 'Application'
-                MATCH (dependent:ArchimateElement)-[:ServingRelationship]->(affected)
-                WHERE dependent.layer = 'Application'
-                  AND NOT (dependent)-[:AssignedTo]->(infra)
-                RETURN DISTINCT dependent.name as name, 
-                       dependent.type as type,
-                       'Depends on ' + affected.name as reason
-            """, id=infrastructure["id"]).data()
+        all_direct = {item["name"]: item for item in directly_affected + data_affected}.values()
 
-            # Get affected business processes
-            affected_processes = session.run("""
-                MATCH (infra:ArchimateElement {id: $id})<-[:AssignedTo]-(app:ArchimateElement)
-                MATCH (app)-[:RealizationRelationship]->(svc:ArchimateElement)
-                MATCH (svc)-[:ServingRelationship]->(proc:ArchimateElement)
-                WHERE proc.type = 'BusinessProcess'
-                RETURN DISTINCT proc.name as name, proc.description as description
-            """, id=infrastructure["id"]).data()
+        # Get direct app IDs for downstream queries
+        direct_app_ids = [a["_id"] for a in self._find_sources_by_rel_type(
+            infra_id, "AssignedTo", {"layer": "Application"}
+        )]
 
-            # Get affected users/roles
-            affected_users = session.run("""
-                MATCH (infra:ArchimateElement {id: $id})<-[:AssignedTo]-(app:ArchimateElement)
-                MATCH (role:ArchimateElement)-[:UsedBy]->(app)
-                WHERE role.type = 'BusinessRole'
-                RETURN DISTINCT role.name as name, role.description as description
-            """, id=infrastructure["id"]).data()
+        # Indirectly affected apps via $graphLookup:
+        # direct_apps <-[ServingRelationship]- dependent_apps
+        dep_ids, _ = self._graph_lookup_incoming(
+            direct_app_ids, "ServingRelationship", "ServingRelationship", max_depth=0
+        )
+        dep_ids -= set(direct_app_ids)
+        indirect_elements = list(self.db.elements.find({
+            "_id": {"$in": list(dep_ids)}, "layer": "Application"
+        }))
 
-            return {
-                "infrastructure": {
-                    "name": infrastructure["name"],
-                    "type": infrastructure["type"]
-                },
-                "directly_affected_applications": list(all_direct),
-                "indirectly_affected_applications": indirectly_affected,
-                "affected_business_processes": affected_processes,
-                "affected_users": affected_users,
-                "impact_summary": {
-                    "total_applications": len(list(all_direct)) + len(indirectly_affected),
-                    "direct_count": len(list(all_direct)),
-                    "indirect_count": len(indirectly_affected),
-                    "processes_count": len(affected_processes),
-                    "users_count": len(affected_users),
-                    "severity": self._calculate_severity(len(list(all_direct)), len(affected_processes))
-                },
-                "explanation": self._generate_infrastructure_explanation(
-                    infrastructure["name"],
-                    list(all_direct),
-                    indirectly_affected,
-                    affected_processes,
-                    affected_users
-                )
-            }
+        # Build reason map: which direct app does each indirect app depend on
+        target_names = {e["_id"]: e["name"] for e in self.db.elements.find({"_id": {"$in": direct_app_ids}})}
+        dep_rels = list(self.db.relationships.find({
+            "source": {"$in": list(dep_ids)}, "type": "ServingRelationship",
+            "target": {"$in": direct_app_ids}
+        })) if dep_ids else []
+        dep_reason = {r["source"]: target_names.get(r["target"], "") for r in dep_rels}
+        indirectly_affected = [{
+            "name": dep["name"], "type": dep["type"],
+            "reason": f"Depends on {dep_reason.get(dep['_id'], '')}"
+        } for dep in indirect_elements]
+
+        # Affected processes via $graphLookup:
+        # apps -[RealizationRelationship]-> services -[ServingRelationship]-> processes
+        _, proc_ids = self._graph_lookup_outgoing(
+            direct_app_ids, "RealizationRelationship", "ServingRelationship"
+        )
+        affected_processes = list(self.db.elements.find({
+            "_id": {"$in": list(proc_ids)}, "type": "BusinessProcess"
+        }))
+        affected_processes = [
+            {"name": p["name"], "description": p.get("description", "")}
+            for p in affected_processes
+        ]
+
+        # Affected users via $graphLookup:
+        # direct_apps <-[UsedBy]- users
+        user_ids, _ = self._graph_lookup_incoming(
+            direct_app_ids, "UsedBy", "UsedBy", max_depth=0
+        )
+        affected_users = list(self.db.elements.find({
+            "_id": {"$in": list(user_ids)}, "type": "BusinessRole"
+        }))
+        affected_users = [
+            {"name": u["name"], "description": u.get("description", "")}
+            for u in affected_users
+        ]
+
+        all_direct_list = list(all_direct)
+        return {
+            "infrastructure": {
+                "name": infrastructure["name"],
+                "type": infrastructure["type"]
+            },
+            "directly_affected_applications": all_direct_list,
+            "indirectly_affected_applications": indirectly_affected,
+            "affected_business_processes": affected_processes,
+            "affected_users": affected_users,
+            "impact_summary": {
+                "total_applications": len(all_direct_list) + len(indirectly_affected),
+                "direct_count": len(all_direct_list),
+                "indirect_count": len(indirectly_affected),
+                "processes_count": len(affected_processes),
+                "users_count": len(affected_users),
+                "severity": self._calculate_severity(len(all_direct_list), len(affected_processes))
+            },
+            "explanation": self._generate_infrastructure_explanation(
+                infrastructure["name"],
+                all_direct_list,
+                indirectly_affected,
+                affected_processes,
+                affected_users
+            )
+        }
 
     def analyze_application_failure(self, app_name: str) -> Dict[str, Any]:
         """
         Analyze impact of application failure
 
         Use Case: "What happens if Credit Scoring System is unavailable?"
-
-        Returns:
-            - Direct impact (services unavailable)
-            - Indirect impact (dependent applications)
-            - Business impact (processes blocked)
         """
-        with self.driver.session() as session:
-            # Find the application
-            application = session.run("""
-                MATCH (n:ArchimateElement)
-                WHERE toLower(n.name) CONTAINS toLower($name)
-                  AND n.layer = 'Application'
-                RETURN n.id as id, n.name as name, n.type as type
-                LIMIT 1
-            """, name=app_name).single()
+        application = self._find_element(app_name, "layer", "Application")
 
-            if not application:
-                return {"error": f"Application '{app_name}' not found"}
+        if not application:
+            return {"error": f"Application '{app_name}' not found"}
 
-            # Get services provided by this application
-            services = session.run("""
-                MATCH (app:ArchimateElement {id: $id})-[:RealizationRelationship]->(svc:ArchimateElement)
-                WHERE svc.type = 'ApplicationService'
-                RETURN svc.name as name, svc.description as description
-            """, id=application["id"]).data()
+        app_id = application["_id"]
 
-            # Get dependent applications
-            dependent_apps = session.run("""
-                MATCH (app:ArchimateElement {id: $id})
-                MATCH (dependent:ArchimateElement)-[:ServingRelationship]->(app)
-                WHERE dependent.layer = 'Application'
-                RETURN dependent.name as name, 
-                       dependent.type as type,
-                       'Depends on ' + app.name + ' for functionality' as impact
-            """, id=application["id"]).data()
+        # Services provided by this app (single hop)
+        services = self._find_targets_by_rel_type(
+            app_id, "RealizationRelationship", {"type": "ApplicationService"}
+        )
+        services = [{"name": s["name"], "description": s.get("description", "")} for s in services]
 
-            # Get affected business processes
-            affected_processes = session.run("""
-                MATCH (app:ArchimateElement {id: $id})-[:RealizationRelationship]->(svc)
-                MATCH (svc)-[:ServingRelationship]->(proc:ArchimateElement)
-                WHERE proc.type = 'BusinessProcess'
-                RETURN proc.name as name, 
-                       proc.description as description,
-                       'Cannot complete without ' + svc.name as impact
-            """, id=application["id"]).data()
+        # Dependent apps (single hop)
+        dependent_apps = self._find_sources_by_rel_type(
+            app_id, "ServingRelationship", {"layer": "Application"}
+        )
+        dependent_apps = [{
+            "name": d["name"],
+            "type": d["type"],
+            "impact": f"Depends on {application['name']} for functionality"
+        } for d in dependent_apps]
 
-            # Get affected users
-            affected_users = session.run("""
-                MATCH (role:ArchimateElement)-[:UsedBy]->(app:ArchimateElement {id: $id})
-                WHERE role.type = 'BusinessRole'
-                RETURN role.name as name, role.description as description
-            """, id=application["id"]).data()
+        # Affected processes via $graphLookup:
+        # app -[RealizationRelationship]-> services -[ServingRelationship]-> processes
+        svc_ids, proc_ids = self._graph_lookup_outgoing(
+            [app_id], "RealizationRelationship", "ServingRelationship"
+        )
+        # Look up service names for impact descriptions
+        svc_name_map = {s["_id"]: s["name"] for s in self.db.elements.find({"_id": {"$in": list(svc_ids)}})}
+        proc_elements = list(self.db.elements.find({
+            "_id": {"$in": list(proc_ids)}, "type": "BusinessProcess"
+        }))
 
-            return {
-                "application": {
-                    "name": application["name"],
-                    "type": application["type"]
-                },
-                "direct_impact": {
-                    "unavailable_services": services
-                },
-                "indirect_impact": {
-                    "dependent_applications": dependent_apps,
-                    "blocked_processes": affected_processes
-                },
-                "business_impact": {
-                    "affected_users": affected_users,
-                    "description": self._generate_business_impact(affected_processes, affected_users)
-                },
-                "impact_summary": {
-                    "severity": "HIGH" if len(affected_processes) > 0 else "MEDIUM",
-                    "services_affected": len(services),
-                    "apps_affected": len(dependent_apps),
-                    "processes_affected": len(affected_processes)
-                },
-                "explanation": self._generate_application_explanation(
-                    application["name"],
-                    services,
-                    dependent_apps,
-                    affected_processes
-                )
-            }
+        # Map each process back to its serving service for impact text
+        affected_processes = []
+        proc_to_svc = {}
+        for doc in self.db.relationships.aggregate([
+            {"$match": {"source": {"$in": list(svc_ids)}, "type": "ServingRelationship"}},
+        ]):
+            if doc["target"] in proc_ids:
+                proc_to_svc[doc["target"]] = svc_name_map.get(doc["source"], "")
+
+        for proc in proc_elements:
+            svc_name = proc_to_svc.get(proc["_id"], "")
+            affected_processes.append({
+                "name": proc["name"],
+                "description": proc.get("description", ""),
+                "impact": f"Cannot complete without {svc_name}" if svc_name else ""
+            })
+        affected_processes = list({p["name"]: p for p in affected_processes}.values())
+
+        # Affected users (single hop)
+        affected_users = self._find_sources_by_rel_type(
+            app_id, "UsedBy", {"type": "BusinessRole"}
+        )
+        affected_users = [{"name": u["name"], "description": u.get("description", "")} for u in affected_users]
+
+        return {
+            "application": {
+                "name": application["name"],
+                "type": application["type"]
+            },
+            "direct_impact": {
+                "unavailable_services": services
+            },
+            "indirect_impact": {
+                "dependent_applications": dependent_apps,
+                "blocked_processes": affected_processes
+            },
+            "business_impact": {
+                "affected_users": affected_users,
+                "description": self._generate_business_impact(affected_processes, affected_users)
+            },
+            "impact_summary": {
+                "severity": "HIGH" if len(affected_processes) > 0 else "MEDIUM",
+                "services_affected": len(services),
+                "apps_affected": len(dependent_apps),
+                "processes_affected": len(affected_processes)
+            },
+            "explanation": self._generate_application_explanation(
+                application["name"],
+                services,
+                dependent_apps,
+                affected_processes
+            )
+        }
 
     def find_supporting_applications(self, process_name: str) -> Dict[str, Any]:
         """
         Find applications that support a business process (reverse lookup)
 
         Use Case: "Which applications support Loan Application Processing?"
-
-        Returns:
-            - Primary applications
-            - Supporting applications
-            - Infrastructure dependencies
         """
-        with self.driver.session() as session:
-            # Find the process
-            process = session.run("""
-                MATCH (n:ArchimateElement)
-                WHERE toLower(n.name) CONTAINS toLower($name)
-                  AND n.type = 'BusinessProcess'
-                RETURN n.id as id, n.name as name, n.description as description
-                LIMIT 1
-            """, name=process_name).single()
+        process = self._find_element(process_name, "type", "BusinessProcess")
 
-            if not process:
-                return {"error": f"Business process '{process_name}' not found"}
+        if not process:
+            return {"error": f"Business process '{process_name}' not found"}
 
-            # Get supporting services and their applications
-            supporting_apps = session.run("""
-                MATCH (proc:ArchimateElement {id: $id})<-[:ServingRelationship]-(svc:ArchimateElement)
-                MATCH (app:ArchimateElement)-[:RealizationRelationship]->(svc)
-                RETURN DISTINCT app.name as name, 
-                       app.type as type,
-                       app.category as category,
-                       svc.name as service,
-                       app.description as description
-            """, id=process["id"]).data()
+        proc_id = process["_id"]
 
-            # Categorize by role
-            primary = [app for app in supporting_apps if app.get(
-                "category") == "Core"]
-            supporting = [app for app in supporting_apps if app.get(
-                "category") != "Core"]
+        # $graphLookup incoming: process <-[Serving]- services <-[Realization]- apps
+        svc_ids, app_ids = self._graph_lookup_incoming(
+            [proc_id], "ServingRelationship", "RealizationRelationship"
+        )
 
-            # Get infrastructure dependencies
-            infrastructure = session.run("""
-                MATCH (proc:ArchimateElement {id: $id})<-[:ServingRelationship]-(svc)
-                MATCH (app:ArchimateElement)-[:RealizationRelationship]->(svc)
-                MATCH (app)-[:AssignedTo]->(infra:ArchimateElement)
-                WHERE infra.layer = 'Technology'
-                RETURN DISTINCT infra.name as name, infra.type as type
-            """, id=process["id"]).data()
+        # Look up service names to map app→service
+        svc_name_map = {s["_id"]: s["name"] for s in self.db.elements.find({"_id": {"$in": list(svc_ids)}})}
 
-            return {
-                "business_process": {
-                    "name": process["name"],
-                    "description": process["description"]
-                },
-                "primary_applications": primary,
-                "supporting_applications": supporting,
-                "infrastructure_dependencies": infrastructure,
-                "summary": {
-                    "total_applications": len(supporting_apps),
-                    "primary_count": len(primary),
-                    "supporting_count": len(supporting),
-                    "infrastructure_count": len(infrastructure)
-                },
-                "explanation": self._generate_supporting_apps_explanation(
-                    process["name"],
-                    primary,
-                    supporting,
-                    infrastructure
-                )
-            }
+        # Build app→service mapping from the realization relationships
+        app_to_svc = {}
+        for rel in self.db.relationships.find({
+            "source": {"$in": list(app_ids)}, "type": "RealizationRelationship",
+            "target": {"$in": list(svc_ids)}
+        }):
+            app_to_svc[rel["source"]] = svc_name_map.get(rel["target"], "")
+
+        # Look up app elements
+        app_elements = list(self.db.elements.find({"_id": {"$in": list(app_ids)}}))
+        supporting_apps = [{
+            "name": app["name"],
+            "type": app["type"],
+            "category": app.get("category", ""),
+            "service": app_to_svc.get(app["_id"], ""),
+            "description": app.get("description", "")
+        } for app in app_elements]
+        supporting_apps = list({a["name"]: a for a in supporting_apps}.values())
+
+        primary = [app for app in supporting_apps if app.get("category") == "Core"]
+        supporting = [app for app in supporting_apps if app.get("category") != "Core"]
+
+        # Infrastructure dependencies: batch query for all supporting app IDs
+        infra_rels = list(self.db.relationships.find({
+            "source": {"$in": list(app_ids)}, "type": "AssignedTo"
+        }))
+        infra_target_ids = [r["target"] for r in infra_rels]
+        infrastructure = list(self.db.elements.find({
+            "_id": {"$in": infra_target_ids}, "layer": "Technology"
+        }))
+        infrastructure = list({i["name"]: {"name": i["name"], "type": i["type"]}
+                               for i in infrastructure}.values())
+
+        return {
+            "business_process": {
+                "name": process["name"],
+                "description": process.get("description", "")
+            },
+            "primary_applications": primary,
+            "supporting_applications": supporting,
+            "infrastructure_dependencies": infrastructure,
+            "summary": {
+                "total_applications": len(supporting_apps),
+                "primary_count": len(primary),
+                "supporting_count": len(supporting),
+                "infrastructure_count": len(infrastructure)
+            },
+            "explanation": self._generate_supporting_apps_explanation(
+                process["name"],
+                primary,
+                supporting,
+                infrastructure
+            )
+        }
 
     def analyze_user_dependencies(self, role_name: str) -> Dict[str, Any]:
         """
         Find what systems a user role depends on
 
         Use Case: "Which systems does a Loan Officer depend on to do their job?"
-
-        Returns:
-            - Primary systems
-            - Supporting systems
-            - Infrastructure dependencies
         """
-        with self.driver.session() as session:
-            # Find the role
-            role = session.run("""
-                MATCH (n:ArchimateElement)
-                WHERE toLower(n.name) CONTAINS toLower($name)
-                  AND n.type = 'BusinessRole'
-                RETURN n.id as id, n.name as name, n.description as description
-                LIMIT 1
-            """, name=role_name).single()
+        role = self._find_element(role_name, "type", "BusinessRole")
 
-            if not role:
-                return {"error": f"Role '{role_name}' not found"}
+        if not role:
+            return {"error": f"Role '{role_name}' not found"}
 
-            # Get directly used applications
-            direct_apps = session.run("""
-                MATCH (role:ArchimateElement {id: $id})-[:UsedBy]->(app:ArchimateElement)
-                WHERE app.layer = 'Application'
-                RETURN app.name as name, app.type as type, app.category as category
-            """, id=role["id"]).data()
+        role_id = role["_id"]
 
-            # Get supporting applications (dependencies of primary apps)
-            supporting_apps = session.run("""
-                MATCH (role:ArchimateElement {id: $id})-[:UsedBy]->(app)
-                MATCH (app)-[:ServingRelationship]->(support:ArchimateElement)
-                WHERE support.layer = 'Application'
-                RETURN DISTINCT support.name as name, 
-                       support.type as type,
-                       'Required by ' + app.name as reason
-            """, id=role["id"]).data()
+        # Direct apps (single hop)
+        direct_apps = self._find_targets_by_rel_type(
+            role_id, "UsedBy", {"layer": "Application"}
+        )
+        direct_app_ids = [a["_id"] for a in direct_apps]
+        direct_apps_result = [
+            {"name": a["name"], "type": a["type"], "category": a.get("category", "")}
+            for a in direct_apps
+        ]
 
-            # Get infrastructure dependencies
-            infrastructure = session.run("""
-                MATCH (role:ArchimateElement {id: $id})-[:UsedBy]->(app)
-                MATCH path = (app)-[:AssignedTo|AccessRelationship*1..2]->(infra)
-                WHERE infra.layer = 'Technology'
-                RETURN DISTINCT infra.name as name, infra.type as type
-            """, id=role["id"]).data()
+        # Supporting apps via $graphLookup:
+        # direct_apps -[ServingRelationship]-> support_apps
+        support_ids, _ = self._graph_lookup_outgoing(
+            direct_app_ids, "ServingRelationship", "ServingRelationship", max_depth=0
+        )
+        support_elements = list(self.db.elements.find({
+            "_id": {"$in": list(support_ids)}, "layer": "Application"
+        }))
 
-            return {
-                "role": {
-                    "name": role["name"],
-                    "description": role["description"]
-                },
-                "primary_systems": direct_apps,
-                "supporting_systems": supporting_apps,
-                "infrastructure_dependencies": infrastructure,
-                "summary": {
-                    "total_dependencies": len(direct_apps) + len(supporting_apps) + len(infrastructure),
-                    "primary_count": len(direct_apps),
-                    "supporting_count": len(supporting_apps),
-                    "infrastructure_count": len(infrastructure)
-                },
-                "explanation": self._generate_user_dependencies_explanation(
-                    role["name"],
-                    direct_apps,
-                    supporting_apps,
-                    infrastructure
-                )
-            }
+        # Build reason map
+        app_names = {a["_id"]: a["name"] for a in direct_apps}
+        sup_rels = list(self.db.relationships.find({
+            "source": {"$in": direct_app_ids}, "type": "ServingRelationship",
+            "target": {"$in": list(support_ids)}
+        })) if support_ids else []
+        sup_reason = {r["target"]: app_names.get(r["source"], "") for r in sup_rels}
+        supporting_apps = [{
+            "name": sup["name"], "type": sup["type"],
+            "reason": f"Required by {sup_reason.get(sup['_id'], '')}"
+        } for sup in support_elements]
+
+        # Infrastructure via $graphLookup:
+        # apps -[AccessRelationship]-> data -[AssignedTo]-> infra (2-hop)
+        _, infra_via_data = self._graph_lookup_outgoing(
+            direct_app_ids, "AccessRelationship", "AssignedTo"
+        )
+
+        # Direct infra: apps -[AssignedTo]-> infra (batch single hop)
+        direct_infra_rels = list(self.db.relationships.find({
+            "source": {"$in": direct_app_ids}, "type": "AssignedTo"
+        }))
+        direct_infra_ids = set(r["target"] for r in direct_infra_rels)
+
+        # Combine all infra IDs
+        all_infra_ids = direct_infra_ids | infra_via_data
+        infrastructure = list(self.db.elements.find({
+            "_id": {"$in": list(all_infra_ids)}, "layer": "Technology"
+        }))
+        infrastructure = list({i["name"]: {"name": i["name"], "type": i["type"]}
+                               for i in infrastructure}.values())
+
+        return {
+            "role": {
+                "name": role["name"],
+                "description": role.get("description", "")
+            },
+            "primary_systems": direct_apps_result,
+            "supporting_systems": supporting_apps,
+            "infrastructure_dependencies": infrastructure,
+            "summary": {
+                "total_dependencies": len(direct_apps_result) + len(supporting_apps) + len(infrastructure),
+                "primary_count": len(direct_apps_result),
+                "supporting_count": len(supporting_apps),
+                "infrastructure_count": len(infrastructure)
+            },
+            "explanation": self._generate_user_dependencies_explanation(
+                role["name"],
+                direct_apps_result,
+                supporting_apps,
+                infrastructure
+            )
+        }
 
     def search_element(self, name: str) -> List[Dict[str, Any]]:
         """Search for elements by name (fuzzy match)"""
-        with self.driver.session() as session:
-            results = session.run("""
-                MATCH (n:ArchimateElement)
-                WHERE toLower(n.name) CONTAINS toLower($name)
-                RETURN n.id as id, n.name as name, n.type as type, n.layer as layer
-                LIMIT 10
-            """, name=name).data()
-            return results
+        results = list(self.db.elements.find(
+            {"name": {"$regex": re.escape(name), "$options": "i"}},
+            {"_id": 1, "name": 1, "type": 1, "layer": 1}
+        ).limit(10))
+        return [{"id": r["_id"], "name": r["name"], "type": r["type"], "layer": r["layer"]} for r in results]
 
     # Helper methods for generating explanations
 
