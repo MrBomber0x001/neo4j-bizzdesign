@@ -56,12 +56,12 @@ class MultiSystemImporter:
             self.db.elements.insert_many(elements)
         print(f"   ✅ Created {len(elements)} elements")
 
-        # Import relationships
+        # Import relationships (handle both source/target and from/to formats)
         rels = []
         for rel in data['relationships']:
             rels.append({
-                "source": rel['source'],
-                "target": rel['target'],
+                "source": rel.get('source') or rel.get('from'),
+                "target": rel.get('target') or rel.get('to'),
                 "type": rel['type'],
                 "system_id": system_id
             })
@@ -102,7 +102,8 @@ if __name__ == "__main__":
         "loan_architecture.json",
         "ecommerce_architecture.json",
         "banking_architecture.json",
-        "healthcare_architecture.json"
+        "healthcare_architecture.json",
+        "old/loan_architecture.json",
     ]
 
     for system_file in systems:
